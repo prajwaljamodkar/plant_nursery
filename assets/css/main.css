@@ -1,0 +1,692 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+/* Navbar container */
+.navbar {
+    background-color: #2ecc71;
+    color: white;
+    width: 100%;
+}
+
+/* Top Navbar Section (Follow Us & Call Us) */
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #27ae60;
+}
+
+.follow-us a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.call-us {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.call-us i {
+    margin-right: 5px;
+}
+
+/* Logo and Search Bar Section */
+.logo-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #2ecc71;
+}
+
+/* Logo and Nursery Name */
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 120px; /* Adjust to fit your logo size */
+    margin-right: 10px; /* Space between logo and name */
+}
+
+.nursery-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Search Container */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #d3f8d3; /* Light Green Background */
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.search-bar {
+    border: none;
+    padding: 10px;
+    width: 400px; /* Adjust width of search input */
+    background-color: #d3f8d3;
+    color: #333;
+    border-radius: 5px;
+}
+
+.search-icon {
+    background-color: #d3f8d3;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    color: #333;
+}
+
+.search-bar::placeholder {
+    color: #333; /* Change placeholder text color */
+}
+
+.search-icon i {
+    font-size: 18px; /* Adjust icon size */
+}
+
+/* Main Navigation Bar */
+.main-nav {
+    background-color: #1abc9c;
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-nav, .right-nav {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.left-nav li, .right-nav li {
+    margin: 0 20px;
+}
+
+.left-nav li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.right-nav li a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+}
+
+.left-nav li a:hover, .right-nav li a:hover {
+    color: #e74c3c;
+}
+
+/* Image Slider Section */
+.image-slider {
+    width: 100%;
+    height: 500px; /* Set height to 500px as requested */
+    overflow: hidden; /* Hide overflow to keep only one image visible at a time */
+    position: relative; /* Required for positioning the slides */
+}
+
+/* Slider Container */
+.slider-container {
+    display: flex;
+    transition: transform 1s ease-in-out; /* Smooth transition for sliding effect */
+    width: 100%; /* 4 slides, each 100% width */
+}
+
+/* Each Slide */
+.slide {
+    width: 100%; /* Each slide takes 100% of the container's width */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Image Styling */
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure images cover the entire space */
+}
+
+/* Add a simple fade transition between images (optional) */
+@keyframes fadeEffect {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    50% { opacity: 0; }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Optional: Apply a fade-in effect to each slide */
+.slide:nth-child(1) {
+    animation: fadeEffect 8s infinite;
+}
+.slide:nth-child(2) {
+    animation: fadeEffect 8s infinite 2s;
+}
+.slide:nth-child(3) {
+    animation: fadeEffect 8s infinite 4s;
+}
+.slide:nth-child(4) {
+    animation: fadeEffect 8s infinite 6s;
+}
+
+/* Hide all slides by default */
+.slide {
+    display: none;
+}
+
+/* Display only the active slide */
+.slide.active {
+    display: block;
+}
+
+/* Trending Section Styles */
+.trending-section {
+    padding: 50px 0;
+    background-color: #f8f8f8;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* Container for all the products */
+.trending-products {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* Each product container */
+.product {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: calc(20% - 20px); /* 4 products in a row */
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect on product */
+.product:hover {
+    transform: translateY(-10px); /* Slight lift on hover */
+}
+
+/* Product image */
+.product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Product description */
+.product-description {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Prices */
+.prices {
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 20px;
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.old-price {
+    font-size: 16px;
+    color: #999;
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+/* Rating Section */
+.rating {
+    color: #f1c40f;
+}
+
+.rating i {
+    margin-right: 5px;
+}
+
+/* Icons Section Styles */
+.icons-section {
+    padding: 50px 0;
+    background-color: #f8f8f8;
+}
+
+.icons-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.icon {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: calc(25% - 20px); /* 4 icons per row */
+    transition: transform 0.3s ease-in-out;
+}
+
+.icon:hover {
+    transform: translateY(-10px); /* Slight lift on hover */
+}
+
+.icon-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.icon-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.icon-description {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Categories Section Styles */
+.categories-section {
+    padding: 50px 0;
+    background-color: #f1f1f1;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* Container for all the categories */
+.categories-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+/* Each category card */
+.category-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: calc(10.28% - 20px); /* 7 categories in a row */
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect on category card */
+.category-card:hover {
+    transform: translateY(-10px); /* Slight lift on hover */
+}
+
+.category-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.category-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+}
+
+.blog-section {
+    padding: 50px 0;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-weight: bold;
+    color: #333;
+}
+
+.blog-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.blog-item {
+    width: 30%; /* Each blog item takes up about one-third of the row */
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+}
+
+.blog-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.blog-title {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.blog-description {
+    font-size: 14px;
+    color: #555;
+    padding: 0 15px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.visit-button {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.visit-button:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+}
+
+.care-section {
+    padding: 50px 0;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.care-title-box {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+.care-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.care-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.care-image-container {
+    width: 40%;
+}
+
+.care-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.care-text-container {
+    width: 50%;
+    text-align: left;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.care-subtitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.care-description {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 40px 0;
+    text-align: left;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.footer-about, .footer-address, .footer-contact, .footer-social {
+    width: 23%; /* Adjust width to fit 4 sections */
+}
+
+.footer-about h3, .footer-address h3, .footer-contact h3, .footer-social h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-about p, .footer-address p, .footer-contact p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-social .social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon img {
+    width: 30px;
+    height: 30px;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover img {
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+p {
+    text-align: center;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .top-navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .follow-us {
+        margin-bottom: 10px;
+    }
+
+    .logo-search {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-container {
+        margin-bottom: 10px;
+    }
+
+    .search-container {
+        width: 100%;
+        max-width: 300px;
+        margin-top: 10px;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .main-nav {
+        flex-direction: column;
+    }
+
+    .left-nav, .right-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-nav li, .right-nav li {
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 1200px) {
+    .product {
+        width: calc(25% - 20px); /* 4 products per row on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .product {
+        width: calc(50% - 20px); /* 2 products per row on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .product {
+        width: 100%; /* 1 product per row on very small screens */
+    }
+}
+
+@media (max-width: 1200px) {
+    .icon {
+        width: calc(25% - 20px); /* 4 icons per row on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .icon {
+        width: calc(50% - 20px); /* 2 icons per row on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .icon {
+        width: 100%; /* 1 icon per row on very small screens */
+    }
+}
+
+@media (max-width: 1200px) {
+    .category-card {
+        width: calc(20% - 20px); /* 5 categories per row on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .category-card {
+        width: calc(33.33% - 20px); /* 3 categories per row on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .category-card {
+        width: 100%; /* 1 category per row on very small screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .care-container {
+        flex-direction: column; /* Stack the image and text on smaller screens */
+        text-align: center;
+    }
+
+    .care-image-container, .care-text-container {
+        width: 100%; /* Full width for image and text */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-about, .footer-address, .footer-contact, .footer-social {
+        width: 100%; /* Full width on mobile */
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .plants-gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
