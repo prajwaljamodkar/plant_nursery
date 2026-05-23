@@ -1,17 +1,17 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin'])) {
-    header("Location: admin_login.php");
+    header("Location: ../auth/admin_login.php");
     exit();
 }
 
-include 'db_connect.php';
+include '../../includes/db_connect.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <title>Add New Product</title>
-    <link rel="stylesheet" href="a_p.css">
+    <link rel="stylesheet" href="../../assets/css/admin_add_product.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
      
@@ -19,15 +19,10 @@ include 'db_connect.php';
 <body>
     <div class="product-container">
         <div class="page-header">
-            <h1 class="page-title">
-                <i class="fas fa-seedling"></i> Add New Plant
-            </h1>
-            <a href="admin_dashboard.php" class="back-btn">
-                <i class="fas fa-arrow-left"></i> Back to Dashboard
-            </a>
+            <h1 class="page-title"><i class="fas fa-seedling"></i> Add New Plant</h1>
+            <a href="admin_dashboard.php" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
         </div>
         
-        <!-- Notification Area -->
         <?php if (isset($_SESSION['success'])): ?>
             <div id="notification" class="notification success">
                 <?= $_SESSION['success']; unset($_SESSION['success']); ?>
@@ -47,7 +42,6 @@ include 'db_connect.php';
                 <label for="name">Plant Name</label>
                 <input type="text" id="name" name="name" required placeholder="Enter plant name">
             </div>
-            
             <div class="form-group">
                 <label for="category">Category</label>
                 <select id="category" name="category_id" required>
@@ -59,51 +53,30 @@ include 'db_connect.php';
                     <?php endwhile; ?>
                 </select>
             </div>
-            
             <div class="form-group">
                 <label for="price">Price (₹)</label>
                 <input type="number" id="price" name="price" step="0.01" required placeholder="0.00">
             </div>
-            
             <div class="form-group">
                 <label for="description">Description</label>
                 <textarea id="description" name="description" rows="4" required placeholder="Enter plant description"></textarea>
             </div>
-            
             <div class="form-group">
                 <label for="image">Plant Image</label>
                 <input type="file" id="image" name="image" accept="image/*" required>
                 <small>Max size: 2MB | Formats: JPG, PNG, WEBP</small>
             </div>
-            
-            <button type="submit" class="submit-btn">
-                <i class="fas fa-plus-circle"></i> Add Plant
-            </button>
+            <button type="submit" class="submit-btn"><i class="fas fa-plus-circle"></i> Add Plant</button>
         </form>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Show notification if exists
             const notification = document.getElementById('notification');
-            if (notification) {
-                notification.style.display = 'flex';
-            }
-            
-            // Close notification button
+            if (notification) { notification.style.display = 'flex'; }
             const closeButtons = document.querySelectorAll('.notification-close');
-            closeButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    this.parentElement.style.display = 'none';
-                });
-            });
-            
-            // Auto-hide notification after 5 seconds
-            if (notification) {
-                setTimeout(() => {
-                    notification.style.display = 'none';
-                }, 5000);
-            }
+            closeButtons.forEach(button => { button.addEventListener('click', function() { this.parentElement.style.display = 'none'; }); });
+            if (notification) { setTimeout(() => { notification.style.display = 'none'; }, 5000); }
         });
     </script>
 </body>

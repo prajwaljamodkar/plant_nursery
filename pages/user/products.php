@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connect.php'; // Ensure this file contains a valid database connection
+include '../../includes/db_connect.php'; // Ensure this file contains a valid database connection
 
 // Check if category_id is set in the URL
 if (!isset($_GET['category_id'])) {
@@ -31,7 +31,7 @@ $product_result = mysqli_query($conn, $product_query);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $category['name']; ?> - Products</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
 </head>
 <body>
 
@@ -44,7 +44,7 @@ $product_result = mysqli_query($conn, $product_query);
     if (mysqli_num_rows($product_result) > 0) {
         while ($row = mysqli_fetch_assoc($product_result)) {
             echo '<div class="product-card">
-                    <img src="' . $row["image"] . '" alt="' . $row["name"] . '">
+                    <img src="../../' . $row["image"] . '" alt="' . $row["name"] . '">
                     <p>' . $row["name"] . '</p>
                     <p>Price: Rs' . $row["price"] . '</p>
                   </div>';

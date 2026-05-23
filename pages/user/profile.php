@@ -1,345 +1,188 @@
 <?php
 session_start();
-include "db_connect.php";
+include "../../includes/db_connect.php";
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
+if (!isset($_SESSION['user_id'])) { header("Location: ../auth/login.php"); exit(); }
 
 $user_id = $_SESSION['user_id'];
-
-// Fetch user details including profile image
 $query = mysqli_query($conn, "SELECT name, mobile, profile_image FROM users WHERE id='$user_id'");
 $user = mysqli_fetch_assoc($query);
-
-// Fetch user's past orders
 $orders_query = mysqli_query($conn, "SELECT order_id, order_status, order_date FROM orders WHERE user_id='$user_id' ORDER BY order_date DESC");
+
+// Count stats
+$total_orders = mysqli_num_rows($orders_query);
+$likes_count = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM likes WHERE user_id='$user_id'"));
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style> 
-        /* Base Styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #f5f7fa;
-    color: #2c3e50;
-    line-height: 1.6;
-}
-
-/* Container Styles */
-.profile-container {
-    max-width: 800px;
-    margin: 2rem auto;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    padding: 2rem;
-}
-
-/* Header Styles */
-.profile-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.profile-header h2 {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-}
-
-/* Profile Section */
-.profile-section {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-}
-
-.profile-image-container {
-    position: relative;
-}
-
-.profile-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.default-profile {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 48px;
-    font-weight: 600;
-    border: 4px solid white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.profile-info {
-    flex: 1;
-    min-width: 250px;
-}
-
-.profile-info p {
-    margin-bottom: 0.8rem;
-    font-size: 1rem;
-}
-
-.profile-info strong {
-    color: #2c3e50;
-    font-weight: 600;
-    display: inline-block;
-    width: 80px;
-}
-
-/* Button Styles */
-.btn-group {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 0.8rem 1.5rem;
-    border-radius: 8px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border: none;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-}
-
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.btn-secondary {
-    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
-    color: white;
-}
-
-.btn-secondary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Orders Table */
-.orders-section h3 {
-    font-size: 1.4rem;
-    color: #2c3e50;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-}
-
-.orders-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-}
-
-.orders-table th {
-    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
-    color: white;
-    padding: 1rem;
-    text-align: left;
-    font-weight: 500;
-}
-
-.orders-table td {
-    padding: 1rem;
-    border-bottom: 1px solid #e0e0e0;
-    color: #555;
-}
-
-.orders-table tr:last-child td {
-    border-bottom: none;
-}
-
-.orders-table tr:hover td {
-    background-color: #f8f9fa;
-}
-
-/* Status Badge */
-.status-badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-.status-pending {
-    background: #fff3cd;
-    color: #856404;
-}
-
-.status-processing {
-    background: #cce5ff;
-    color: #004085;
-}
-
-.status-shipped {
-    background: #d4edda;
-    color: #155724;
-}
-
-.status-delivered {
-    background: #d1ecf1;
-    color: #0c5460;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .profile-container {
-        padding: 1.5rem;
-        margin: 1rem;
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Profile - Flora Heaven</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#2D5F3E", secondary: "#8BAF7C", accent: "#C8A96E",
+                    neutral: "#F5F0E8", charcoal: "#2C2C2C", "forest-dark": "#1A3A26", surface: "#FAFAF7"
+                },
+                fontFamily: {
+                    headline: ["Playfair Display", "serif"],
+                    body: ["Plus Jakarta Sans", "sans-serif"],
+                    label: ["Plus Jakarta Sans", "sans-serif"]
+                }
+            }
+        }
     }
-    
-    .profile-section {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .profile-info {
-        text-align: center;
-    }
-    
-    .profile-info strong {
-        display: block;
-        width: auto;
-        margin-bottom: 0.2rem;
-    }
-    
-    .btn-group {
-        justify-content: center;
-    }
-    
-    .orders-table {
-        display: block;
-        overflow-x: auto;
-    }
-}
-</style>
+</script>
 </head>
-<body>
-    <div class="profile-container">
-        <div class="profile-header">
-            <h2>
-                <i class="fas fa-user-circle"></i> My Profile
-            </h2>
-        </div>
-        
-        <div class="profile-section">
-            <div class="profile-image-container">
-                <?php if (!empty($user['profile_image'])): ?>
-                    <img src="uploads/profile_images/<?php echo htmlspecialchars($user['profile_image']); ?>" 
-                         alt="Profile Image" class="profile-image">
-                <?php else: ?>
-                    <div class="default-profile">
-                        <?php echo strtoupper(substr(htmlspecialchars($user['name']), 0, 1)); ?>
-                    </div>
-                <?php endif; ?>
-            </div>
-            
-            <div class="profile-info">
-                <p><strong>Name:</strong> <?php echo htmlspecialchars($user['name']); ?></p>
-                <p><strong>Mobile:</strong> <?php echo htmlspecialchars($user['mobile']); ?></p>
-            </div>
-        </div>
+<body class="bg-neutral font-body text-charcoal">
 
-        <div class="btn-group">
-            <a href="update_profile.php" class="btn btn-primary">
-                <i class="fas fa-user-edit"></i> Update Profile
-            </a>
-        </div>
-        
-        <div class="orders-section">
-            <h3>
-                <i class="fas fa-history"></i> Order History
-            </h3>
-            
-            <?php if (mysqli_num_rows($orders_query) > 0): ?>
-                <table class="orders-table">
-                    <thead>
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php while ($order = mysqli_fetch_assoc($orders_query)): ?>
-                        <tr>
-                            <td><?php echo htmlspecialchars($order['order_id']); ?></td>
-                            <td><?php echo date('d M Y', strtotime($order['order_date'])); ?></td>
-                            <td>
-                                <span class="status-badge status-<?php echo strtolower($order['order_status']); ?>">
-                                    <?php echo htmlspecialchars($order['order_status']); ?>
-                                </span>
-                            </td>
-                            <td>
-                                <form action="track_order.php" method="POST">
-                                    <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($order['order_id']); ?>">
-                                    <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
-                                        <i class="fas fa-truck"></i> Track
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                        <?php endwhile; ?>
-                    </tbody>
-                </table>
-            <?php else: ?>
-                <p>You haven't placed any orders yet.</p>
-                <a href="products.php" class="btn btn-primary" style="margin-top: 1rem;">
-                    <i class="fas fa-shopping-bag"></i> Browse Products
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-neutral/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <a class="font-headline text-2xl font-bold text-primary flex items-center gap-2" href="main.php">
+        <span class="material-symbols-outlined text-secondary">eco</span>Flora Heaven
+    </a>
+    <div class="hidden md:flex items-center space-x-8">
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="main.php">Home</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="category.php?category_id=1">Shop</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.html">Deals</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="about.php">About Us</a>
+    </div>
+    <div class="flex items-center space-x-4">
+        <a href="like.php" class="material-symbols-outlined text-primary hover:scale-95 transition-transform">favorite</a>
+        <a href="cart.php" class="material-symbols-outlined text-primary hover:scale-95 transition-transform">shopping_cart</a>
+        <a href="../auth/logout.php" class="material-symbols-outlined text-primary hover:scale-95 transition-transform">logout</a>
+    </div>
+</div>
+</nav>
+
+<!-- Profile Header -->
+<section class="pt-24 pb-12 bg-gradient-to-b from-primary/10 to-transparent">
+    <div class="max-w-4xl mx-auto px-8">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-secondary/10 flex flex-col sm:flex-row items-center gap-8">
+            <!-- Avatar -->
+            <div class="relative">
+                <?php if (!empty($user['profile_image'])): ?>
+                <img src="../../uploads/profile_images/<?php echo htmlspecialchars($user['profile_image']); ?>" alt="Profile" class="w-28 h-28 rounded-full object-cover border-4 border-primary/20 shadow-lg"/>
+                <?php else: ?>
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-4xl font-headline font-bold border-4 border-white shadow-lg">
+                    <?php echo strtoupper(substr(htmlspecialchars($user['name']), 0, 1)); ?>
+                </div>
+                <?php endif; ?>
+                <div class="absolute -bottom-1 -right-1 w-8 h-8 bg-secondary rounded-full flex items-center justify-center border-2 border-white">
+                    <span class="material-symbols-outlined text-white text-sm" style="font-variation-settings:'FILL' 1">verified</span>
+                </div>
+            </div>
+            <!-- User Info -->
+            <div class="flex-1 text-center sm:text-left">
+                <h1 class="font-headline text-3xl font-bold text-primary"><?php echo htmlspecialchars($user['name']); ?></h1>
+                <p class="text-charcoal/50 mt-1 flex items-center gap-1 justify-center sm:justify-start">
+                    <span class="material-symbols-outlined text-sm">phone</span>
+                    <?php echo htmlspecialchars($user['mobile'] ?? 'Not provided'); ?>
+                </p>
+            </div>
+            <!-- Actions -->
+            <div class="flex gap-3">
+                <a href="update_profile.php" class="flex items-center gap-2 px-5 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-forest-dark transition-all no-underline">
+                    <span class="material-symbols-outlined text-sm">edit</span> Edit Profile
                 </a>
-            <?php endif; ?>
+            </div>
         </div>
     </div>
-</body>
-</html>
+</section>
+
+<!-- Stats Cards -->
+<section class="max-w-4xl mx-auto px-8 -mt-4 mb-8">
+    <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl p-5 text-center shadow-sm border border-secondary/10">
+            <span class="material-symbols-outlined text-primary text-2xl mb-1 block">shopping_bag</span>
+            <p class="font-headline text-2xl font-bold text-primary"><?php echo $total_orders; ?></p>
+            <p class="text-charcoal/50 text-xs font-bold uppercase tracking-wider">Orders</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 text-center shadow-sm border border-secondary/10">
+            <span class="material-symbols-outlined text-red-400 text-2xl mb-1 block" style="font-variation-settings:'FILL' 1">favorite</span>
+            <p class="font-headline text-2xl font-bold text-primary"><?php echo $likes_count; ?></p>
+            <p class="text-charcoal/50 text-xs font-bold uppercase tracking-wider">Wishlist</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 text-center shadow-sm border border-secondary/10">
+            <span class="material-symbols-outlined text-secondary text-2xl mb-1 block" style="font-variation-settings:'FILL' 1">eco</span>
+            <p class="font-headline text-2xl font-bold text-primary">🌱</p>
+            <p class="text-charcoal/50 text-xs font-bold uppercase tracking-wider">Plant Lover</p>
+        </div>
+    </div>
+</section>
+
+<!-- Order History -->
+<section class="max-w-4xl mx-auto px-8 pb-16">
+    <div class="bg-white rounded-2xl p-8 shadow-sm border border-secondary/10">
+        <h2 class="font-headline text-2xl font-bold text-primary mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined">history</span> Order History
+        </h2>
+        
+        <?php if (mysqli_num_rows($orders_query) > 0): ?>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b-2 border-primary/10">
+                        <th class="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider text-charcoal/50">Order ID</th>
+                        <th class="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider text-charcoal/50">Date</th>
+                        <th class="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider text-charcoal/50">Status</th>
+                        <th class="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider text-charcoal/50">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($order = mysqli_fetch_assoc($orders_query)): 
+                        $status = strtolower($order['order_status']);
+                        $statusColors = [
+                            'pending' => 'bg-amber-50 text-amber-700',
+                            'processing' => 'bg-blue-50 text-blue-700',
+                            'shipped' => 'bg-primary/10 text-primary',
+                            'delivered' => 'bg-secondary/20 text-forest-dark',
+                        ];
+                        $statusClass = $statusColors[$status] ?? 'bg-neutral text-charcoal/60';
+                    ?>
+                    <tr class="border-b border-secondary/10 hover:bg-neutral/50 transition-colors">
+                        <td class="py-4 px-4 font-medium text-sm"><?php echo htmlspecialchars($order['order_id']); ?></td>
+                        <td class="py-4 px-4 text-charcoal/60 text-sm"><?php echo date('d M Y', strtotime($order['order_date'])); ?></td>
+                        <td class="py-4 px-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold <?php echo $statusClass; ?>">
+                                <?php echo htmlspecialchars($order['order_status']); ?>
+                            </span>
+                        </td>
+                        <td class="py-4 px-4">
+                            <form action="track_order.php" method="POST" class="inline">
+                                <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($order['order_id']); ?>">
+                                <button type="submit" class="flex items-center gap-1 px-4 py-2 bg-primary/10 text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all cursor-pointer">
+                                    <span class="material-symbols-outlined text-sm">local_shipping</span> Track
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php else: ?>
+        <div class="text-center py-12">
+            <span class="material-symbols-outlined text-6xl text-secondary/30 mb-4 block">shopping_bag</span>
+            <h3 class="font-headline text-xl text-charcoal/40 mb-4">No orders yet</h3>
+            <a href="category.php?category_id=1" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-forest-dark transition-all no-underline">
+                <span class="material-symbols-outlined text-sm">shopping_bag</span> Start Shopping
+            </a>
+        </div>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full bg-primary">
+    <div class="border-t border-white/10 max-w-7xl mx-auto py-8 px-8 text-neutral/60 text-xs text-center">
+        <p>© 2025 Flora Heaven Botanical Nursery. All rights reserved.</p>
+    </div>
+</footer>
+</body></html>

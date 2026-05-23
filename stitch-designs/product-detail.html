@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Monstera Deliciosa - Flora Heaven</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#2D5F3E', // Deep Forest Green
+                            light: '#3a7a4f',
+                            dark: '#1e4029'
+                        },
+                        secondary: {
+                            DEFAULT: '#8BAF7C', // Sage Green
+                        },
+                        surface: {
+                            DEFAULT: '#F5F0E8', // Warm Cream/Beige
+                            alt: '#FAFAF7', // Mist White
+                            dark: '#2C2C2C', // Charcoal
+                        },
+                        accent: {
+                            brown: '#8B6F47', // Earthy Brown
+                            gold: '#C8A96E', // Soft Gold
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem", // 12px
+                        "lg": "1rem", // 16px
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Playfair Display", "serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                        label: ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-surface-dark selection:bg-secondary selection:text-white antialiased">
+    <!-- TopNavBar (Simulated JSON Implementation) -->
+    <nav
+        class="sticky top-0 w-full z-50 bg-[#F5F0E8]/90 dark:bg-[#2C2C2C]/90 backdrop-blur-md border-b border-[#8B6F47]/10 shadow-sm shadow-[#2D5F3E]/5">
+        <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+            <a class="font-headline text-2xl font-bold tracking-tight text-[#2D5F3E] dark:text-[#FAFAF7]" href="#">Flora
+                Heaven</a>
+            <div class="hidden md:flex space-x-8">
+                <a class="text-[#2C2C2C]/80 dark:text-[#FAFAF7]/80 hover:text-[#2D5F3E] dark:hover:text-[#8BAF7C] transition-colors font-body text-base"
+                    href="#">Home</a>
+                <a class="text-[#2D5F3E] dark:text-[#8BAF7C] font-bold border-b-2 border-[#2D5F3E] dark:border-[#8BAF7C] pb-1 font-body text-base"
+                    href="#">Shop</a>
+                <a class="text-[#2C2C2C]/80 dark:text-[#FAFAF7]/80 hover:text-[#2D5F3E] dark:hover:text-[#8BAF7C] transition-colors font-body text-base"
+                    href="#">Categories</a>
+                <a class="text-[#2C2C2C]/80 dark:text-[#FAFAF7]/80 hover:text-[#2D5F3E] dark:hover:text-[#8BAF7C] transition-colors font-body text-base"
+                    href="#">Deals</a>
+                <a class="text-[#2C2C2C]/80 dark:text-[#FAFAF7]/80 hover:text-[#2D5F3E] dark:hover:text-[#8BAF7C] transition-colors font-body text-base"
+                    href="#">Blog</a>
+                <a class="text-[#2C2C2C]/80 dark:text-[#FAFAF7]/80 hover:text-[#2D5F3E] dark:hover:text-[#8BAF7C] transition-colors font-body text-base"
+                    href="#">About Us</a>
+            </div>
+            <div class="flex items-center space-x-4 text-[#2D5F3E] dark:text-[#8BAF7C]">
+                <button class="hover:scale-105 hover:opacity-90 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+                </button>
+                <button class="hover:scale-105 hover:opacity-90 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+                </button>
+                <button class="hover:scale-105 hover:opacity-90 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex text-sm text-surface-dark/60 font-body mb-8">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center hover:text-primary transition-colors cursor-pointer">
+                    Home
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+                        <span class="hover:text-primary transition-colors cursor-pointer">Indoor Plants</span>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+                        <span class="text-primary font-medium">Monstera Deliciosa</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        <!-- Product Hero Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-12">
+            <!-- Left: Image Gallery -->
+            <div class="flex flex-col gap-4">
+                <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-alt shadow-sm group">
+                    <img alt="Monstera Deliciosa Main Image"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6JG2Vnrbm0NJ0d0i0Zb3ZF5Q8jIpRgdQi3Uk0kYndG-BiaEzJjkJgq5Eqfch74nZCUrmH6nWheFSCBArUGk7_pPTg1dE5uyP8jX1LPqb4Nhb_cHCRVhprk-c9dQkwgAw8n7-3neTsaNhyv2PlESDgl5fyCUvHSZ-MMsaTaVEXKQ6QvgQzdA3JGCQodYgJNyRjO17TQ_6oURI81H1oYzTTyEA6SXCHFt8TuuwMTp4Gqc2yWgY8oAqSBH5dD6vzhWZODeDr6Dpi9gk" />
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <button
+                        class="aspect-square rounded-lg overflow-hidden border-2 border-primary ring-2 ring-primary/20 bg-surface-alt">
+                        <img alt="Monstera Deliciosa Thumbnail 1" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVBO3nK03o5mzqvLCJwkvYWMpz92ZU7w3pE2X2uMKzzdGO6R4M1RKp3GfDsbDvbYmNWTWurHLdvO6Jzo38e8yE_rLHAbRUgWQ3chYpSlgBj2RSt0RcQh1A28eZB-uJZ2jbew5xwwKs4uIjHzSubHsDOHDf0RtxTiYHNMV-NfzVCJHL7ao_5m1FyJLqCc0yHWc1TQMpfVVWIdf1PPNkh7w8x3KqLL99pjiKCIXflrpRRwizvtQDZcGP6HutIYdby7zs2nBSIfPRSMA" />
+                    </button>
+                    <button
+                        class="aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-secondary transition-colors bg-surface-alt">
+                        <img alt="Monstera Deliciosa Thumbnail 2"
+                            class="w-full h-full object-cover opacity-80 hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGsJGCvvVqaRi3SfjTs30Mw3s8gpb0fwSc_3nEjUV3qX0D1ir8xaSaf5STISD8UJZC7NUoC4EwLvyFm4Dw6cnTv0_2jz2xgDQrI3JgNd3yRx5jWTJxCXiL2xXu76jbv9F1EeCPrwHwGgOV6dmsrglqxBxBeW8k264phwDj5XT_9WbtSUXxXcMn2Xe-n4UR3hm2SPLoYSPJbDbJzwX3KV3LEwW9tdBxipSBxldoTJcQgU3nXAhcCpQQWalGF9S0NHNko4uXjgc6894" />
+                    </button>
+                    <button
+                        class="aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-secondary transition-colors bg-surface-alt">
+                        <img alt="Monstera Deliciosa Thumbnail 3"
+                            class="w-full h-full object-cover opacity-80 hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuv5vUcQF_gj6bFQoLrrUqEBM6NZQyx0dD6oVfG_bK5EzV4VFphdjAhmDTB_oRtuWoYb6E8XaUQV1XnTJA61hQ1DHGcR0LLcJYqDL9MEjrKP-P0BP083U_5vShJKmaAeLUQt3J8SSFzJoWj1V-MTrsarUUNcUnPOO_pVO3j9kIIRLRhWIdaq0xiPxRwvzTKNDSONqykR52n6qH2RYb5EkpgJo2AA9iqFg62dWvYmi8IUzKTNx0srNDyzYZeZ3UqAhvrjPfj6ggfrU" />
+                    </button>
+                    <button
+                        class="aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-secondary transition-colors bg-surface-alt">
+                        <img alt="Monstera Deliciosa Thumbnail 4"
+                            class="w-full h-full object-cover opacity-80 hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuACJhm1y91tCLBAwplWofu54WEIlImy-XmEe8cWCg8WEO1CYui6YDz_PHY6sdZFpwGIvlkuIAvvPQAiXGkK8Oj1P2aW7KJgIkW4tqTKlmJvozIaz_XSCYRvD6dZxo6Fm-9UusvQebuT_nt2jA2qphINhORV_H9ZiyXzBwaK1PX6ZISuy0Y-MejdyciHf0ao1EHORaPVBPo9C3poBvfJMjD3JdF9ceQXFU_UxxXAB0bWYYeR-RSbe7-2UqBpNc3h-TOd2Disqj6NsRA" />
+                    </button>
+                </div>
+            </div>
+            <!-- Right: Product Info -->
+            <div class="flex flex-col">
+                <div class="mb-6">
+                    <h1 class="font-headline text-4xl lg:text-5xl font-bold text-primary mb-2">Monstera Deliciosa</h1>
+                    <p class="font-headline italic text-secondary text-lg">Monstera deliciosa</p>
+                </div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="flex text-accent-gold">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">star_half</span>
+                    </div>
+                    <span class="text-sm text-surface-dark/70">(128 reviews)</span>
+                </div>
+                <div class="flex items-baseline gap-4 mb-6">
+                    <span class="text-3xl font-bold text-primary">â‚¹1,299</span>
+                    <span class="text-lg text-surface-dark/50 line-through">â‚¹1,599</span>
+                    <span class="text-sm font-medium text-secondary bg-secondary/10 px-2 py-1 rounded-md">Save
+                        19%</span>
+                </div>
+                <p class="text-surface-dark/80 leading-relaxed mb-8">
+                    The Swiss Cheese Plant, native to Central American rainforests, is beloved for its dramatic
+                    fenestrated leaves. A statement piece that transforms any room into a tropical sanctuary, bringing
+                    vibrant life and architectural beauty indoors.
+                </p>
+                <!-- Badges -->
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <div
+                        class="flex items-center gap-2 bg-surface-alt border border-secondary/20 px-3 py-1.5 rounded-full text-sm font-label font-medium text-primary">
+                        <span class="material-symbols-outlined text-[18px]">home</span>
+                        Indoor
+                    </div>
+                    <div
+                        class="flex items-center gap-2 bg-surface-alt border border-secondary/20 px-3 py-1.5 rounded-full text-sm font-label font-medium text-primary">
+                        <span class="material-symbols-outlined text-[18px]">eco</span>
+                        Easy Care
+                    </div>
+                    <div
+                        class="flex items-center gap-2 bg-surface-alt border border-secondary/20 px-3 py-1.5 rounded-full text-sm font-label font-medium text-primary">
+                        <span class="material-symbols-outlined text-[18px]">air</span>
+                        Air Purifying
+                    </div>
+                    <div
+                        class="flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full text-sm font-label font-medium text-red-700">
+                        <span class="material-symbols-outlined text-[18px]">pets</span>
+                        Toxic to Pets
+                    </div>
+                </div>
+                <!-- Actions -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center border border-primary/20 rounded-full h-14 bg-surface-alt">
+                            <button
+                                class="w-12 h-full flex items-center justify-center text-primary hover:bg-primary/5 rounded-l-full transition-colors">
+                                <span class="material-symbols-outlined">remove</span>
+                            </button>
+                            <span class="w-8 text-center font-bold text-primary">1</span>
+                            <button
+                                class="w-12 h-full flex items-center justify-center text-primary hover:bg-primary/5 rounded-r-full transition-colors">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+                        <button
+                            class="flex-1 h-14 bg-primary text-white font-bold rounded-full hover:bg-primary-light hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            Add to Cart
+                        </button>
+                        <button
+                            class="w-14 h-14 border border-secondary text-secondary rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined">favorite</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-surface-dark/60 mt-4">
+                        <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                        Estimated delivery: <span class="font-medium text-surface-dark">Tomorrow, by 8 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer (Simulated JSON Implementation) -->
+    <footer
+        class="bg-[#2D5F3E] dark:bg-[#1A3022] text-[#FAFAF7] w-full rounded-t-xl border-t border-[#8BAF7C]/20 mt-16 font-body text-sm leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-16 max-w-7xl mx-auto">
+            <div>
+                <span class="font-headline text-xl text-[#F5F0E8] font-semibold mb-4 block">Flora Heaven</span>
+                <p class="text-[#FAFAF7]/70">Premium botanical nursery delivering nature's elegance right to your
+                    doorstep.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-4 text-[#C8A96E]">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Home</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Shop All</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-4 text-[#C8A96E]">Categories</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Indoor Plants</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Outdoor Plants</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Pots &amp; Planters</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-4 text-[#C8A96E]">Customer Support</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Privacy Policy</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Shipping Info</a></li>
+                    <li><a class="text-[#FAFAF7]/70 hover:text-[#FAFAF7] hover:translate-x-1 transition-all duration-200 ease-in-out block"
+                            href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-[#8BAF7C]/10 py-6 text-center text-[#FAFAF7]/50 text-xs">
+            Â© 2024 Flora Heaven Botanical Nursery. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

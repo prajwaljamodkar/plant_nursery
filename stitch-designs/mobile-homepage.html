@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flora Heaven - Nurturing Your Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Public+Sans:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#2D5F3E',
+              'secondary': '#8BAF7C',
+              'surface': '#F5F0E8',
+              'accent-brown': '#8B6F47',
+              'gold': '#C8A96E',
+              'mist': '#FAFAF7',
+              'charcoal': '#2C2C2C'
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              "headline": ["Playfair Display", "serif"],
+              "display": ["Public Sans", "sans-serif"],
+              "body": ["Plus Jakarta Sans", "sans-serif"],
+              "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface text-charcoal font-body antialiased">
+<!-- TopAppBar -->
+<header class="bg-[#F5F0E8]/80 dark:bg-[#2C2C2C]/80 backdrop-blur-md border-b border-[#8BAF7C]/20 shadow-sm shadow-[#2D5F3E]/5 docked full-width top-0 sticky z-50 flex justify-between items-center px-4 py-3 w-full h-16">
+<button class="text-[#2D5F3E] active:scale-95 transition-transform p-2 min-w-[48px] min-h-[48px] flex items-center justify-center" onclick="toggleDrawer()">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline text-2xl tracking-tight text-[#2D5F3E] dark:text-[#F5F0E8] select-none">Flora Heaven</h1>
+<div class="flex items-center gap-1">
+<button class="text-[#2D5F3E] active:scale-95 transition-transform p-2 min-w-[48px] min-h-[48px] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-[#2D5F3E] active:scale-95 transition-transform p-2 min-w-[48px] min-h-[48px] flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-2 right-2 bg-gold text-white text-[10px] font-bold px-1 rounded-full min-w-[16px]">2</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer Overlay -->
+<div class="fixed inset-0 bg-black/40 z-[59] hidden opacity-0 transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<!-- NavigationDrawer -->
+<aside class="fixed inset-y-0 left-0 z-[60] p-6 bg-[#F5F0E8] dark:bg-[#2C2C2C] h-full w-80 rounded-r-lg shadow-2xl shadow-[#2D5F3E]/20 -translate-x-full transition-transform duration-300 ease-in-out" id="nav-drawer">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline text-xl text-[#2D5F3E] dark:text-[#F5F0E8]">Flora Heaven</h2>
+<button class="text-[#2C2C2C] dark:text-[#FAFAF7]" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 p-3 bg-[#8BAF7C]/10 text-[#2D5F3E] font-bold rounded-lg font-body text-base uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="potted_plant">potted_plant</span>
+                Shop All
+            </a>
+<a class="flex items-center gap-4 p-3 text-[#2C2C2C] dark:text-[#FAFAF7] hover:bg-[#8BAF7C]/5 rounded-lg font-body text-base uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home_work">home_work</span>
+                Indoor Plants
+            </a>
+<a class="flex items-center gap-4 p-3 text-[#2C2C2C] dark:text-[#FAFAF7] hover:bg-[#8BAF7C]/5 rounded-lg font-body text-base uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="yard">yard</span>
+                Outdoor Garden
+            </a>
+<a class="flex items-center gap-4 p-3 text-[#2C2C2C] dark:text-[#FAFAF7] hover:bg-[#8BAF7C]/5 rounded-lg font-body text-base uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="healing">healing</span>
+                Care Kits
+            </a>
+<a class="flex items-center gap-4 p-3 text-[#2C2C2C] dark:text-[#FAFAF7] hover:bg-[#8BAF7C]/5 rounded-lg font-body text-base uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                Botanical Journal
+            </a>
+</nav>
+</aside>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[85vh] w-full flex flex-col justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover" data-alt="A luxurious high-resolution photograph of a sun-drenched botanical conservatory filled with diverse tropical foliage like Monstera Deliciosa and lush ferns. Warm golden hour light filters through large glass panes, creating soft rays and long shadows. The atmosphere is peaceful, premium, and immersive, emphasizing the organic green tones and earthy textures of a high-end nursery." src="https://lh3.googleusercontent.com/aida/ADBb0uiLz9lP-os5EU2LtrT9eaigvQHQ7M9U1dxY4P_00QuMffShdFzXgC6zlrgZxAcO_miRvLNaG4aEZEeavDKw6Z-DWd438I0bqnNNrooYJCGqMX4dZhH888BIAZOjLPWkgafZyKQKElGfW6p_hUtbk79lWU7l7nytcgxiFAj7GbbhRprENKzst3rjWjGvatF3qCxX6Ong_IPHvBegymBnuGdJuLUn7dBMbNUkX7jkjnE_logwkyqphmb9YOk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-lg">
+<h2 class="font-headline text-5xl text-mist leading-tight mb-4 drop-shadow-lg">Bring Nature Home</h2>
+<p class="text-mist/90 text-lg mb-8 leading-relaxed">Create your personal sanctuary with our curated collection of premium botanical treasures. Nurtured for life.</p>
+<div class="flex flex-col gap-4">
+<button class="bg-primary text-white py-4 px-8 rounded-full font-bold text-lg active:scale-95 transition-transform shadow-lg shadow-primary/20 min-h-[48px]">Shop Plants</button>
+<button class="bg-mist/10 backdrop-blur-sm border border-white/30 text-white py-4 px-8 rounded-full font-bold text-lg active:scale-95 transition-transform min-h-[48px]">Explore Categories</button>
+</div>
+</div>
+</section>
+<!-- Seasonal Picks -->
+<section class="py-12 px-6">
+<h3 class="font-headline text-3xl text-primary mb-8">Perfect for This Season</h3>
+<div class="flex overflow-x-auto gap-6 hide-scrollbar -mx-6 px-6 snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="snap-start flex-shrink-0 w-[85%] bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
+<div class="relative h-64">
+<img alt="" class="w-full h-full object-cover" data-alt="A vibrant Monstera Deliciosa plant with large fenestrated leaves presented in a minimal cream ceramic pot. The lighting is soft and natural, coming from the side to highlight the leaf texture. The background is a clean, bright minimalist indoor setting with warm earthy tones." src="https://lh3.googleusercontent.com/aida/ADBb0ujs4bSq5sP23JGy4tVIekOCf7X-U3Y2XwuX3M05Bl75XtvLMk9twaZklUcigCxDXKn0p0QkAmHmwldXcQpvzgUWTF8XIQcSXqIpYrkmj5tCcTf77yn5X3pM9f5YoVQXjc14_9P39HDp6NKHJh2zX5DfvdTEDmJtt_e-wD55sawydSVVuLpgG1yByBpH-rRAAUPIfiqwjGJ7X15qz5y0NZMJSZ-3QTk75EAkV0JefgBv-ckmvC6ndzQZ2-I"/>
+<span class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Low Light</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Monstera Deliciosa</h4>
+<span class="text-gold font-bold">$45.00</span>
+</div>
+<p class="text-sm text-charcoal/60 mb-4">Easy care • Air purifying</p>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform min-h-[48px]">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+                            Add to Cart
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start flex-shrink-0 w-[85%] bg-white rounded-xl shadow-md overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
+<div class="relative h-64">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uh4h0eCRQYH6X0ZE3mi_BCsE0hg8eoOJAIrkzaTNm-ZgHUzbpdgVPTkOiUqLOWKTLFKjwSCtDkJHq8wdCZ12zVb0BYzqv85j7OOlUQDFBFW_a-KsxUPqF3O8LqhaqOSQ9_9lApaHLW4suN3w5-Q9t9MhgJ5zk3jRH5_FUeKlh6QX1sAXZ_OxK34l2fDXi7jmcZcZqAb1ZjnqASnaEez4xsJ-EnBgFSna4Ght5N03s8ivz-4eCIfEGVK_w"/>
+<span class="absolute top-4 left-4 bg-accent-brown text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Pet Friendly</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Calathea Orbifolia</h4>
+<span class="text-gold font-bold">$38.00</span>
+</div>
+<p class="text-sm text-charcoal/60 mb-4">Lush foliage • Non-toxic</p>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform min-h-[48px]">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+                            Add to Cart
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Explore by Category -->
+<section class="py-12 px-6 bg-mist/50">
+<h3 class="font-headline text-3xl text-primary mb-8">Explore by Category</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative h-48 rounded-xl overflow-hidden shadow-lg group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A lush collection of indoor tropical plants including various Philodendrons and Alocasias arranged in a modern interior setting. Bright, natural light illuminates the deep greens." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<span class="absolute bottom-4 left-4 text-white font-bold text-sm tracking-wide">Indoor Plants</span>
+</div>
+<div class="relative h-48 rounded-xl overflow-hidden shadow-lg group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up of a variety of colorful succulents and cacti in artisanal terracotta pots. Warm afternoon light creates beautiful shadows on a textured surface." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<span class="absolute bottom-4 left-4 text-white font-bold text-sm tracking-wide">Succulents</span>
+</div>
+<div class="relative h-48 rounded-xl overflow-hidden shadow-lg group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An elegant bonsai tree with a twisted trunk and delicate green needles, placed on a dark wooden stand. Serene and minimalist aesthetic with soft background bokeh." src="https://lh3.googleusercontent.com/aida/ADBb0uhXoAxNBDS-xkYgaIi66ayXeifxkVQDhi3ERywKicXbJOeSSMRkvUonFIyXGmO-pG1ovb8l1d80Zpi50zaeOrYkpl8cgJbOh5WXUOJbZjM2xL4wvE-ZJX9qvJ3fh-jkzSwChJ3EVs6auveAFY_aftwzVkovNmgCav37gHZKlF0y24vyQcL9g0fFzRAPB3UyOIPmTMqN113oAMR0Jo4pGRkQqv9wFePosVd2mi5d0f0MR7YR9-qrw6r6gw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<span class="absolute bottom-4 left-4 text-white font-bold text-sm tracking-wide">Bonsai</span>
+</div>
+<div class="relative h-48 rounded-xl overflow-hidden shadow-lg group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Beautiful flowering houseplants like Peace Lilies and Anthuriums in bloom. Bright, clean background with soft morning light." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<span class="absolute bottom-4 left-4 text-white font-bold text-sm tracking-wide">Flowering</span>
+</div>
+</div>
+</section>
+<!-- Best Sellers -->
+<section class="py-12 px-6">
+<h3 class="font-headline text-3xl text-primary mb-8 text-center">Our Best Sellers</h3>
+<div class="flex overflow-x-auto gap-6 hide-scrollbar -mx-6 px-6 snap-x snap-mandatory">
+<div class="snap-start flex-shrink-0 w-[70%] bg-white rounded-xl shadow-md overflow-hidden">
+<img alt="" class="w-full h-56 object-cover" data-alt="A tall, elegant Fiddle Leaf Fig tree in a stylish woven basket placed in a bright, modern living room corner. Soft natural light creates an inviting atmosphere." src="https://lh3.googleusercontent.com/aida/ADBb0uibhHJOqbbKz8igsAbNbah8dCtyq3Nb6GQYy9IBWi--apM_nTgHmSXGGBaSYQUqLytbyGfwIuOAnAm4xmWzf0vu4z4cmSppaSoBLM6z_ih_Eb5IxPmufd0fkNmVKb7koEXKlFmJQPgPRA8wAC5QvtuemtpCPj9HEhdFzZbLryYBs8Ej9l467a2ejAKGyIMQ4awoX-bOGYdW7gtLHWuR9NXlxzkHc61lRIWPAoeoXuiN7O5jCNjF_oBsMSc"/>
+<div class="p-4 text-center">
+<h4 class="font-bold">Fiddle Leaf Fig</h4>
+<p class="text-gold font-bold mb-2">$85.00</p>
+<button class="text-primary font-bold text-sm underline min-h-[48px]">View Details</button>
+</div>
+</div>
+<div class="snap-start flex-shrink-0 w-[70%] bg-white rounded-xl shadow-md overflow-hidden">
+<img alt="" class="w-full h-56 object-cover" data-alt="A delicate String of Pearls plant cascading down a hanging clay pot against a white textured wall. Soft daylight highlights the bead-like leaves." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="p-4 text-center">
+<h4 class="font-bold">String of Pearls</h4>
+<p class="text-gold font-bold mb-2">$24.00</p>
+<button class="text-primary font-bold text-sm underline min-h-[48px]">View Details</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Plants for Your Space Filters -->
+<section class="py-12 px-6 bg-surface">
+<h3 class="font-headline text-2xl text-primary mb-6">Plants for Your Space</h3>
+<div class="flex overflow-x-auto gap-3 hide-scrollbar mb-8">
+<button class="flex-shrink-0 bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold min-h-[40px]">Indoor</button>
+<button class="flex-shrink-0 bg-white border border-primary/20 text-primary px-5 py-2 rounded-full text-sm font-semibold min-h-[40px]">Low Light</button>
+<button class="flex-shrink-0 bg-white border border-primary/20 text-primary px-5 py-2 rounded-full text-sm font-semibold min-h-[40px]">Pet Friendly</button>
+<button class="flex-shrink-0 bg-white border border-primary/20 text-primary px-5 py-2 rounded-full text-sm font-semibold min-h-[40px]">Air Purifying</button>
+</div>
+<div class="space-y-6">
+<!-- Product 1 -->
+<div class="flex gap-4 bg-white p-3 rounded-xl shadow-sm">
+<img alt="" class="w-24 h-24 object-cover rounded-lg" data-alt="A Snake Plant with striking yellow and green vertical leaves in a minimalist white pot. Strong, architectural form under bright studio lighting." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="flex-1 flex flex-col justify-center">
+<h4 class="font-bold">Snake Plant Laurentii</h4>
+<p class="text-sm text-charcoal/60">Low maintenance • Air Purifier</p>
+<div class="flex items-center justify-between mt-2">
+<span class="text-primary font-bold">$32.00</span>
+<button class="text-gold min-w-[48px] min-h-[48px] flex items-center justify-center">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex gap-4 bg-white p-3 rounded-xl shadow-sm">
+<img alt="" class="w-24 h-24 object-cover rounded-lg" data-alt="A lush hanging Pothos plant with heart-shaped golden-green leaves in a decorative terra cotta pot. Natural light creates a fresh morning vibe." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="flex-1 flex flex-col justify-center">
+<h4 class="font-bold">Golden Pothos</h4>
+<p class="text-sm text-charcoal/60">Tough • Versatile</p>
+<div class="flex items-center justify-between mt-2">
+<span class="text-primary font-bold">$18.00</span>
+<button class="text-gold min-w-[48px] min-h-[48px] flex items-center justify-center">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-16 px-6 bg-primary text-mist overflow-hidden relative">
+<div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[200px]" data-icon="potted_plant">potted_plant</span>
+</div>
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-gold text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar">
+<div class="snap-center flex-shrink-0 w-full px-4">
+<p class="font-headline text-xl italic mb-6 leading-relaxed">"The quality of the plants from Flora Heaven is unmatched. My Monstera arrived in perfect condition and is thriving in its new home!"</p>
+<p class="font-bold text-gold uppercase tracking-widest text-sm">— Sarah Jenkins</p>
+</div>
+<!-- Additional slide for demo -->
+<div class="snap-center flex-shrink-0 w-full px-4">
+<p class="font-headline text-xl italic mb-6 leading-relaxed">"A truly premium shopping experience. The care instructions provided were so helpful for a first-time plant parent like me."</p>
+<p class="font-bold text-gold uppercase tracking-widest text-sm">— Michael Chen</p>
+</div>
+</div>
+<div class="flex justify-center gap-2 mt-8">
+<div class="w-8 h-1 bg-gold rounded-full"></div>
+<div class="w-2 h-1 bg-gold/30 rounded-full"></div>
+<div class="w-2 h-1 bg-gold/30 rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-12 px-6">
+<div class="glass-morphism rounded-2xl p-8 text-center bg-white shadow-xl relative overflow-hidden">
+<div class="absolute inset-0 -z-10 opacity-10">
+<div class="w-full h-full bg-[radial-gradient(circle_at_center,_#8BAF7C_0%,_transparent_70%)]"></div>
+</div>
+<h3 class="font-headline text-2xl text-primary mb-2">Don't Miss a Deal!</h3>
+<p class="text-charcoal/70 mb-8 text-sm">Join our newsletter and receive 10% off your first botanical purchase.</p>
+<div class="space-y-4">
+<input class="w-full px-6 py-4 rounded-full border-charcoal/10 focus:ring-primary focus:border-primary bg-mist/50 min-h-[56px]" placeholder="Enter your email address" type="email"/>
+<button class="w-full bg-primary text-white py-4 rounded-full font-bold shadow-lg shadow-primary/20 active:scale-95 transition-transform min-h-[56px]">Subscribe</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#2D5F3E] dark:bg-[#1A1A1A] w-full rounded-t-xl border-t border-[#8BAF7C]/20 flex flex-col gap-8 px-6 py-12 w-full mt-auto">
+<div class="flex flex-col items-center text-center">
+<h2 class="font-headline text-lg text-[#F5F0E8] mb-4">Flora Heaven</h2>
+<p class="text-[#FAFAF7]/80 font-body text-sm leading-relaxed max-w-xs mb-8">Nurturing your sanctuary with premium botanical collections and expert care advice.</p>
+<!-- Collapsible Sections Mockup -->
+<div class="w-full space-y-4 text-left">
+<div class="border-b border-[#8BAF7C]/20 pb-4">
+<div class="flex justify-between items-center text-[#F5F0E8] font-bold">
+<span>Quick Links</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="border-b border-[#8BAF7C]/20 pb-4">
+<div class="flex justify-between items-center text-[#F5F0E8] font-bold">
+<span>Categories</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="border-b border-[#8BAF7C]/20 pb-4">
+<div class="flex justify-between items-center text-[#F5F0E8] font-bold">
+<span>Support</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-6 mt-4">
+<a class="text-[#FAFAF7]/80 text-xs hover:text-[#C8A96E] transition-colors" href="#">Sustainability</a>
+<a class="text-[#FAFAF7]/80 text-xs hover:text-[#C8A96E] transition-colors" href="#">Shipping Info</a>
+<a class="text-[#FAFAF7]/80 text-xs hover:text-[#C8A96E] transition-colors" href="#">Returns Policy</a>
+<a class="text-[#FAFAF7]/80 text-xs hover:text-[#C8A96E] transition-colors" href="#">Store Locator</a>
+</div>
+<div class="text-center">
+<p class="text-[#FAFAF7]/60 text-[10px] uppercase tracking-widest">© 2024 Flora Heaven. Nurturing your sanctuary.</p>
+</div>
+</footer>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            
+            if (drawer.classList.contains('-translate-x-full')) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body></html>

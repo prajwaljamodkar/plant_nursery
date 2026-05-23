@@ -1,147 +1,596 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html class="scroll-smooth" lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Plant Nursery</title>
-    <link rel="stylesheet" href="deal.css">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Deals &amp; Offers | Flora Heaven Botanical Garden</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Public+Sans:wght@700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2D5F3E", secondary: "#8BAF7C", accent: "#C8A96E",
+                        neutral: "#F5F0E8", charcoal: "#2C2C2C", "forest-dark": "#1A3A26",
+                        surface: "#FAFAF7", gold: "#C8A96E", background: "#F5F0E8",
+                        "accent-brown": "#8B6F47", "accent-gold": "#C8A96E"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Playfair Display", "serif"],
+                        display: ["Public Sans", "sans-serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                        label: ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
 
-    <!-- FontAwesome for icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(45, 95, 62, 0.6), rgba(45, 95, 62, 0.2));
+        }
+
+        .premium-shadow {
+            box-shadow: 0 20px 40px -15px rgba(45, 95, 62, 0.1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -12px rgba(45, 95, 62, 0.15);
+        }
+    </style>
+    <script src="search_suggestions.js" defer></script>
 </head>
-<body>
 
-<!-- Navbar -->
-<header class="navbar">
-    <div class="top-navbar">
-        <div class="follow-us">
-            <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-            <a href="https://twitter.com" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-            <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-        <div class="call-us">
-            <i class="fas fa-phone-alt"></i> <span>+1 234 567 890</span>
-        </div>
-    </div>
+<body class="bg-neutral font-body text-charcoal">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-neutral/80 backdrop-blur-md shadow-sm transition-all duration-300"
+        id="navbar">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <a href="main.php"
+                class="font-headline text-2xl font-bold text-primary no-underline flex items-center gap-2"><span
+                    class="material-symbols-outlined text-secondary">eco</span>Flora Heaven</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a class="text-charcoal hover:text-primary transition-colors duration-200" href="main.php">Home</a>
+                <a class="text-charcoal hover:text-primary transition-colors duration-200"
+                    href="category.php?category_id=1">Shop</a>
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="deal.html">Deals</a>
+                <a class="text-charcoal hover:text-primary transition-colors duration-200" href="about.php">About Us</a>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="flex items-center relative max-w-xs w-32 sm:w-48 lg:w-64 mx-2 sm:mx-4">
+                <form action="search.php" method="GET" class="w-full relative m-0">
+                    <input type="text" name="query" placeholder="Search plants..." class="w-full bg-white/50 border border-secondary/20 rounded-full px-3 py-1.5 pl-8 pr-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all placeholder:text-charcoal/40" required/>
+                    <button type="submit" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-charcoal/40 hover:text-primary transition-colors flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer">
+                        <span class="material-symbols-outlined text-base">search</span>
+                    </button>
+                </form>
+            </div>
 
-    <div class="logo-search">
-        <img src="logo.jpg" alt="Flora Heaven Nursery" class="logo">
-        <span class="nursery-name">Flora Heaven Nursery</span>
-        <div class="search-container">
-            <input type="text" class="search-bar" placeholder="Search for plants...">
-            <button class="search-icon">
-                <i class="fas fa-search"></i>
+            <div class="flex items-center space-x-5">
+                <a href="like.php"
+                    class="material-symbols-outlined text-primary hover:scale-110 transition-transform">favorite</a>
+                <a href="order.php"
+                    class="material-symbols-outlined text-primary hover:scale-110 transition-transform">shopping_cart</a>
+                <a href="profile.php"
+                    class="material-symbols-outlined text-primary hover:scale-110 transition-transform">person</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Banner with Countdown -->
+    <section class="pt-20 relative h-[80vh] w-full overflow-hidden">
+        <div class="absolute inset-0">
+            <img alt="Seasonal Sale Banner" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG1gM4_gSN0vO-fw2dZuu540PgCiThaw3yVDMZ8EtSFLDQxZe2EZQM_DC5t5grQsLoCCIkKLEVDRe27eEYsZTHuvRBm1Sy90iaytDMu-zDt-pQj2jPagtVjafnt2ZgbCxctK9IvBjvFnH4nOiY_2AQe9R_4BEPFBjnSDbquDqzV2eb_3XHsBqDlRxWjAsqrgyD2S4qQulO96R3Lc1CtTEKtEP5wCTGoeJtC2GySBYX9IgXhKwVqvbrfzGABMt1YdVWOl1nLTWCP5k" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="relative h-full max-w-7xl mx-auto px-8 flex flex-col justify-center items-start text-white">
+            <span
+                class="bg-accent-gold text-primary font-bold px-4 py-1 rounded-full text-sm tracking-widest uppercase mb-6">Limited
+                Time Offer</span>
+            <h1 class="font-headline text-6xl md:text-8xl mb-6 max-w-2xl leading-tight">Seasonal Sale — Up to 50% Off
+            </h1>
+            <!-- Countdown Timer -->
+            <div class="flex gap-4 mb-10">
+                <div class="flex flex-col items-center">
+                    <div
+                        class="glass-card text-primary w-20 h-20 rounded-xl flex items-center justify-center text-3xl font-bold mb-2">
+                        02</div>
+                    <span class="text-xs font-bold tracking-widest uppercase">Days</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div
+                        class="glass-card text-primary w-20 h-20 rounded-xl flex items-center justify-center text-3xl font-bold mb-2">
+                        14</div>
+                    <span class="text-xs font-bold tracking-widest uppercase">Hours</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div
+                        class="glass-card text-primary w-20 h-20 rounded-xl flex items-center justify-center text-3xl font-bold mb-2">
+                        38</div>
+                    <span class="text-xs font-bold tracking-widest uppercase">Mins</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="glass-card text-primary w-20 h-20 rounded-xl flex items-center justify-center text-3xl font-bold mb-2"
+                        id="seconds">45</div>
+                    <span class="text-xs font-bold tracking-widest uppercase">Secs</span>
+                </div>
+            </div>
+            <button
+                class="bg-primary hover:bg-opacity-90 text-white font-bold py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 premium-shadow flex items-center gap-2">
+                Shop Now
+                <span class="material-symbols-outlined">arrow_forward</span>
             </button>
         </div>
-    </div>
-
-    <nav class="main-nav">
-        <ul class="left-nav">
-            <li><a href="main.php">Home</a></li>
-            <li><a href="category.php?category_id=1">Category</a></li>
-            <li><a href="deal.html">Deal</a></li>
-            <li><a href="About Us.php">About Us</a></li>
-        </ul>
-        <ul class="right-nav">
-            <li><a href="like.php"><i class="fas fa-heart"></i></a></li>
-            <li><a href="profile.php"><i class="fas fa-user"></i></a></li>
-            <li><a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-        </ul>
-    </nav>
-</header>
-
-    <!-- Main Banner -->
-    <section class="main-banner">
-        <h2>Limited Time Offer: Up to 50% Off on Selected Plants!</h2>
     </section>
-
-    <!-- Offer Banners -->
-    <section class="offer-banners">
-        <div class="offer-banner">
-            <img src="tending1.jpg" alt="Plant Offer 1">
-            <div class="offer-text">
-                <h3>Buy 1 Get 1 Free - Indoor Plants</h3>
-                <p>Perfect plants to enhance your home decor.</p>
+    <!-- Featured Deals Section -->
+    <section class="max-w-7xl mx-auto px-8 py-24">
+        <h2 class="font-headline text-4xl mb-12 text-primary flex items-center gap-4">
+            Hot Deals This Week
+            <div class="h-px flex-1 bg-secondary/20"></div>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Banner 1 -->
+            <div class="group relative h-[450px] rounded-2xl overflow-hidden premium-shadow">
+                <img alt="Buy 1 Get 1 Banner"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIfakQAlZYfzkgwYyAAM4j0GqrqGQTPmyHmXIdWOsdbi_nz5i3uBjPMwc_w4mbyCrfuUYEH1GOFjyuM_93iWGIjUSCFBhpkEybJPnGWmVvwbwRvG5VN8AlgZZN5LimRA-cJuceuEywNFLT1O5w8vlnlWpCWfdRXzxpoK87k28Vs0xKv3CQ7N9Dqu-3lMpgnc84zMaOOqc6VdiRDDbG_CNdjljQIl8BsMz7Cfic7aL6xq9Und_EnCTk-SYf15j9NJXGSl3j3tWTvnQ" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-10">
+                    <h3 class="font-headline text-4xl text-white mb-4">Buy 1 Get 1 Free - Indoor Plants</h3>
+                    <p class="text-white/80 mb-6 max-w-md">Double your green sanctuary with our curated indoor
+                        collection. Limited time only.</p>
+                    <a class="text-white font-bold flex items-center gap-2 group-hover:gap-4 transition-all" href="#">
+                        Explore Collection <span class="material-symbols-outlined">trending_flat</span>
+                    </a>
+                </div>
             </div>
-        </div>
-        <div class="offer-banner">
-            <img src="tending4.jpg" alt="Plant Offer 2">
-            <div class="offer-text">
-                <h3>Flat 40% Off - Succulents Collection</h3>
-                <p>Low-maintenance, beautiful succulents for your home.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trending Section -->
-    <section class="trending-section">
-        <h2>🔥 Trending Plants</h2>
-        <div class="trending-container">
-            <div class="plant-card">
-                <img src="blog21.jpg" alt="deal 1">
-                <h3>📌 Buy 1 Get 1 Free - Indoor Plants</h3>
-                <p>🛒 Best for: Home & Office Decor</p>
-                <p class="price"><del>Rs.1,470</del> <span>Rs.1,159</span></p>
-                <div class="rating">⭐⭐⭐⭐☆</div>
-            </div>
-
-            <div class="plant-card">
-                <img src="I1.jpg" alt="deal 2">
-                <h3>📌 Get 40% Off - Succulent Pack</h3>
-                <p>🛒 Best for: Beginners & Small Spaces</p>
-                <p class="price"><del>Rs.1,620</del> <span>Rs.1299</span></p>
-                <div class="rating">⭐⭐⭐⭐⭐</div>
-            </div>
-
-            <div class="plant-card">
-                <img src="I2.jpg" alt="deal 3">
-                <h3>📌 Offer: Buy 2, Get 1 Free on Air-Purifying Plants</h3>
-                <p>🛒 Best for: Health-conscious plant </p>
-                <p class="price"><del>Rs.1,255</del> <span>Rs.1,059</span></p>
-                <div class="rating">⭐⭐⭐⭐☆</div>
-            </div>
-
-            <div class="plant-card">
-                <img src="I5.jpg" alt="deal 4">
-                <h3>📌 Offer: 30% off on these colorful flowering plants</h3>
-                <p>🛒 Best for: Garden & Balcony</p>
-                <p class="price"><del>Rs.1,205</del> <span>Rs.1059</span></p>
-                <div class="rating">⭐⭐⭐⭐⭐</div>
-            </div>
-
-            <div class="plant-card">
-                <img src="I6.jpg" alt="deal 5">
-                <h3>📌 Offer: Buy 1 Plant, Get 1 Free!</h3>
-                <p>🛒 Best for: Balconies & Vertical Gardens</p>
-                <p class="price"><del>Rs.1,305</del> <span>Rs.999</span></p>
-                <div class="rating">⭐⭐⭐⭐⭐</div>
-            </div>
-
-            <div class="plant-card">
-                <img src="I2.jpg" alt="deal 6">
-                <h3>📌 Offer: 50% Off on this Exclusive Bonsai Collection</h3>
-                <p>🛒 Best for: Indoor & Office</p>
-                <p class="price"><del>Rs.1,014</del> <span>Rs.899</span></p>
-                <div class="rating">⭐⭐⭐⭐⭐</div>
+            <!-- Banner 2 -->
+            <div class="group relative h-[450px] rounded-2xl overflow-hidden premium-shadow">
+                <img alt="Flat 40% Off Succulents"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgMP2ad3zcPw7bcAXaru4T5i8t5gfYa4hkywy9P1JMvjAckCtMrndLnycg5Deu-t0Kr_eTfgDrg9OjcBzFBKf9vgwgoUhKDG4yX1UXMg89LNZ2rj_996LYL35yo5QiITpIsbUr6HFRZog02P6m4h91_CX4gvuzFvT7Hvj4xp7XC3ceoCcbKgJOLTXOUlqCJ0CRPJ-0UiICYRqa9JDPujzbsmu3dwekuaJ4zYgxR26xQlwjjI7t9wVpQg6lAe6N1uoja2vOnaJtkw0" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-accent-brown/80 to-transparent flex flex-col justify-end p-10">
+                    <h3 class="font-headline text-4xl text-white mb-4">Flat 40% Off - Succulents Collection</h3>
+                    <p class="text-white/80 mb-6 max-w-md">Low maintenance, high style. Grab your favorite succulents at
+                        unbeatable prices.</p>
+                    <a class="text-white font-bold flex items-center gap-2 group-hover:gap-4 transition-all" href="#">
+                        Shop Succulents <span class="material-symbols-outlined">trending_flat</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
-
-    <!-- Why Choose Us -->
-    <section class="choose-us">
-        <div class="choose-container">
-            <img src="why pepole choose us.jfif" alt="Why Choose Us">
-            <div class="choose-text">
-                <h2>Why People Choose Us? 🌿</h2>
-                <ul>
-                    <li>✔️ *High-Quality Plants:* Fresh, well-nurtured plants.</li>
-                    <li>✔️ *Affordable Prices:* Best deals and offers.</li>
-                    <li>✔️ *Fast & Safe Delivery:* Secure packaging and quick delivery.</li>
-                    <li>✔️ *Expert Advice:* Free plant care tips & guidance.</li>
-                    <li>✔️ *Customer Satisfaction:* 1000+ happy customers.</li>
-                </ul>
+    <!-- Trending Deals Grid -->
+    <section class="bg-white/50 py-24">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="font-headline text-4xl mb-12 text-primary flex items-center gap-4">
+                🔥 Trending Plant Deals
+                <div class="h-px flex-1 bg-secondary/20"></div>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="Calathea Orbifolia" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlHJ1vPY6RYQxS0IyK1gf4NzSgUHfmtZxPrsUUnJ6N0bjZvOPjGatd4yo2OsaYdNrt9t2LBiJKZAcJC26gpBhg4f09SPkXAxgjDLU-POOhNeZYy8-ODDj2AIjxZ8nh5R2-CCiRpQUtqpoELlNWCJIwkcdCtbJBhxoqBNxXAoGmgaZXC3jXIRVJ_hjlUPYT3H0MHvbJ36k-Gria-ePzTRjGwCakarL2DejbHzPLOFHDM-NzYPnhj3cQSQR-aHnCnjjzjbd9Dwujumg" />
+                        <span
+                            class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">40%
+                            OFF</span>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                            <span class="material-symbols-outlined text-primary text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">Calathea Orbifolia</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(48 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$45.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$75.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="Bird of Paradise" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDglt3TqT8rfaa6JLREeDYpX6g-eKesWO1I7yPCFypbiFFQ86bS3_Iwx84Lmji54OGelSzrF4Q2SRqRQFn_URXaOdrwC8AleSjGR4khQ3zBkkpRP-OprxcrCBylDPq0eOy0UckLrBi3BOGXx6ND46bHYJkWfIaB-4eg0t4vU2v1sxvUhttTtSng3_FAySOeI0qUX8fx_yoEUcj8LmDOI0wRpZ-wVEd2kglLva_9kumr_aGMGPHM7Aube7i8KOUhefzQ7wNpqWC_wTQ" />
+                        <span
+                            class="absolute top-4 left-4 bg-accent-gold text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">BOGO</span>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                            <span class="material-symbols-outlined text-primary text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">Bird of Paradise</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 0.5;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(124 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$145.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$245.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="String of Pearls" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6bufkZL2zifHfmtxFex5qkPb_iLPpBz0OlwR1Fwc_EVbRm8Skhb9qG2wlkK3J5OFeLyEJqWkLqLB6t4Bb5fJzFp-4fB1FawNf8MgDlCA90GYusCaC4BjjfbhyQ8fYBMT3syQBwkmj9DYfGWJH0iaNqv10KpmS30hMyptsDsRWAOn2GV_Cn2RVdn-kU6kvRjg0fNH4oTQY0EVjFvnB3YZyLYCZPcWk6Su9tro2Mqu7OLyDNrVpHYX9MKM3N65hrUDQica3_010QUA" />
+                        <span
+                            class="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">HOT
+                            DEAL</span>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                            <span class="material-symbols-outlined text-primary text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">String of Pearls</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(86 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$32.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$52.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Repeat Card 1 (4) -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="Calathea Orbifolia Variation" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlHJ1vPY6RYQxS0IyK1gf4NzSgUHfmtZxPrsUUnJ6N0bjZvOPjGatd4yo2OsaYdNrt9t2LBiJKZAcJC26gpBhg4f09SPkXAxgjDLU-POOhNeZYy8-ODDj2AIjxZ8nh5R2-CCiRpQUtqpoELlNWCJIwkcdCtbJBhxoqBNxXAoGmgaZXC3jXIRVJ_hjlUPYT3H0MHvbJ36k-Gria-ePzTRjGwCakarL2DejbHzPLOFHDM-NzYPnhj3cQSQR-aHnCnjjzjbd9Dwujumg" />
+                        <span
+                            class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">40%
+                            OFF</span>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">Calathea Roseopicta</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 0.5;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(31 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$42.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$70.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Repeat Card 2 (5) -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="Bird of Paradise White Pot" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDglt3TqT8rfaa6JLREeDYpX6g-eKesWO1I7yPCFypbiFFQ86bS3_Iwx84Lmji54OGelSzrF4Q2SRqRQFn_URXaOdrwC8AleSjGR4khQ3zBkkpRP-OprxcrCBylDPq0eOy0UckLrBi3BOGXx6ND46bHYJkWfIaB-4eg0t4vU2v1sxvUhttTtSng3_FAySOeI0qUX8fx_yoEUcj8LmDOI0wRpZ-wVEd2kglLva_9kumr_aGMGPHM7Aube7i8KOUhefzQ7wNpqWC_wTQ" />
+                        <span
+                            class="absolute top-4 left-4 bg-accent-gold text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">BOGO</span>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">Giant Bird of Paradise</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(52 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$195.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$320.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Repeat Card 3 (6) -->
+                <div class="bg-white rounded-2xl p-4 transition-all duration-300 card-hover group premium-shadow">
+                    <div class="relative h-72 rounded-xl overflow-hidden mb-6">
+                        <img alt="Trailing Plant Deal" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6bufkZL2zifHfmtxFex5qkPb_iLPpBz0OlwR1Fwc_EVbRm8Skhb9qG2wlkK3J5OFeLyEJqWkLqLB6t4Bb5fJzFp-4fB1FawNf8MgDlCA90GYusCaC4BjjfbhyQ8fYBMT3syQBwkmj9DYfGWJH0iaNqv10KpmS30hMyptsDsRWAOn2GV_Cn2RVdn-kU6kvRjg0fNH4oTQY0EVjFvnB3YZyLYCZPcWk6Su9tro2Mqu7OLyDNrVpHYX9MKM3N65hrUDQica3_010QUA" />
+                        <span
+                            class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">SAVE
+                            30%</span>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-headline text-xl mb-2 text-charcoal">Philodendron Micans</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-accent-gold flex">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 0;">star</span>
+                            </span>
+                            <span class="text-xs text-charcoal/60 font-medium">(19 Reviews)</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mb-4">Best for: Home &amp; Office</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold text-primary font-display">$28.00</span>
+                                <span class="text-charcoal/40 line-through text-sm">$40.00</span>
+                            </div>
+                            <button
+                                class="bg-secondary/10 hover:bg-primary hover:text-white text-primary w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+    <!-- Why Choose Us Section -->
+    <section class="flex flex-col md:flex-row min-h-[600px]">
+        <div class="w-full md:w-1/2 relative overflow-hidden">
+            <img alt="Botanical expert at work" class="absolute inset-0 w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1waJjJs4zH4PS2s2EwT8EusEdlwAqpbZx5j9uyqusvJMev1BPadPJkX4xGMXKuAy3FGyA7amSf8lueSKAsCHG0OrG4cnIs6j_acBSFYvtWQR1Wa52suW5DsYgR2qGhIlkcnXhN90ArDBp4rCIzPHKGWUJmBcGwjRuh-P0v2W3YrrsIabt_9OHa4j-f4-kD6CI9-uxMEGhkwraBQoAhdl5aWM66WidTfMv2cWVCWmIebBtPQB8xe6HXXoTrWebvAuT-iIjUxZvNJ4" />
+            <div class="absolute inset-0 bg-primary/20"></div>
+        </div>
+        <div class="w-full md:w-1/2 bg-surface p-12 md:p-24 flex flex-col justify-center">
+            <h2 class="font-headline text-5xl text-primary mb-10 leading-tight">Crafting Your Green Sanctuary</h2>
+            <div class="space-y-8">
+                <div class="flex items-start gap-5">
+                    <span class="material-symbols-outlined text-accent-gold text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">High-Quality Plants</h4>
+                        <p class="text-charcoal/60 leading-relaxed">Direct from our nursery to your home, ensuring
+                            maximum vitality and growth.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <span class="material-symbols-outlined text-accent-gold text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">Affordable Prices</h4>
+                        <p class="text-charcoal/60 leading-relaxed">Luxury botanical experiences designed to be
+                            accessible for every plant lover.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <span class="material-symbols-outlined text-accent-gold text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">Fast &amp; Safe Delivery</h4>
+                        <p class="text-charcoal/60 leading-relaxed">Specialized eco-packaging keeps your green friends
+                            secure during transit.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <span class="material-symbols-outlined text-accent-gold text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">Expert Advice</h4>
+                        <p class="text-charcoal/60 leading-relaxed">Complimentary care guides and lifetime support for
+                            your growing family.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <span class="material-symbols-outlined text-accent-gold text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">Customer Satisfaction</h4>
+                        <p class="text-charcoal/60 leading-relaxed">Over 50,000+ happy homes transformed into botanical
+                            havens.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Newsletter CTA -->
+    <section class="max-w-7xl mx-auto px-8 py-24">
+        <div class="relative glass-card rounded-3xl p-16 text-center overflow-hidden premium-shadow">
+            <!-- Decorative Elements -->
+            <div class="absolute -top-12 -left-12 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+            <h2 class="font-headline text-5xl text-primary mb-6 relative z-10">Don’t Miss a Deal!</h2>
+            <p class="text-charcoal/70 mb-10 max-w-lg mx-auto relative z-10">Subscribe to our newsletter for exclusive
+                early access to flash sales, botanical care tips, and new arrival notifications.</p>
+            <form class="flex flex-col md:flex-row gap-4 max-w-xl mx-auto relative z-10">
+                <input
+                    class="flex-1 bg-white border-secondary/20 rounded-full px-8 py-4 focus:ring-primary focus:border-primary placeholder:text-charcoal/40"
+                    placeholder="Enter your email address" type="email" />
+                <button
+                    class="bg-primary hover:bg-opacity-90 text-white font-bold py-4 px-10 rounded-full transition-all premium-shadow shadow-primary/20"
+                    type="submit">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="w-full bg-primary text-neutral">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-8 py-16 max-w-7xl mx-auto">
+            <div class="space-y-4">
+                <div class="font-headline text-xl text-neutral flex items-center gap-2"><span
+                        class="material-symbols-outlined text-secondary">eco</span>Flora Heaven</div>
+                <p class="text-neutral/80 text-sm">Bringing nature's finest botanicals to your living space since 2020.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label tracking-widest uppercase text-xs font-bold text-neutral">Quick Links</h4>
+                <nav class="flex flex-col space-y-2">
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="main.php">Home</a>
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="category.php?category_id=1">Shop</a>
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="about.php">About Us</a>
+                </nav>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label tracking-widest uppercase text-xs font-bold text-neutral">Categories</h4>
+                <nav class="flex flex-col space-y-2">
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="category.php?category_id=1">Indoor Plants</a>
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="category.php?category_id=6">Succulents</a>
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="category.php?category_id=5">Bonsai</a>
+                </nav>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-label tracking-widest uppercase text-xs font-bold text-neutral">Support</h4>
+                <nav class="flex flex-col space-y-2">
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="about.php">Contact Us</a>
+                    <a class="text-neutral/80 hover:text-secondary transition-colors text-sm no-underline"
+                        href="blog1.html">Blog</a>
+                </nav>
+            </div>
+        </div>
+        <div class="border-t border-white/10 max-w-7xl mx-auto py-8 px-8 text-neutral/60 text-xs text-center">
+            <p>© 2025 Flora Heaven Botanical Nursery. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Simple micro-interaction for countdown seconds
+        const secondsEl = document.getElementById('seconds');
+        if (secondsEl) {
+            let seconds = 45;
+            setInterval(() => {
+                seconds = seconds > 0 ? seconds - 1 : 59;
+                secondsEl.innerText = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // Scroll listener for sticky navbar shadow
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                } else {
+                    nav.classList.remove('shadow-md');
+                }
+            }
+        });
+    </script>
 </body>
+
+</html>

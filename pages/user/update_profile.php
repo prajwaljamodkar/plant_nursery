@@ -1,9 +1,9 @@
 <?php
 session_start();
-include "db_connect.php";
+include "../../includes/db_connect.php";
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: ../auth/login.php");
     exit();
 }
 
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $profile_image = $user['profile_image']; // Keep existing image by default
         
         if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] == UPLOAD_ERR_OK) {
-            $upload_dir = 'uploads/profile_images/';
+            $upload_dir = '../../uploads/profile_images/';
             
             // Create directory if it doesn't exist
             if (!file_exists($upload_dir)) {
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Profile</title>
-    <link rel="stylesheet" href="update_profile.css">
+    <link rel="stylesheet" href="../../assets/css/update_profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         <div class="profile-image-container">
             <?php if (!empty($user['profile_image'])): ?>
-                <img src="uploads/profile_images/<?php echo htmlspecialchars($user['profile_image']); ?>" 
+                <img src="../../uploads/profile_images/<?php echo htmlspecialchars($user['profile_image']); ?>" 
                      alt="Profile Image" class="profile-image">
             <?php else: ?>
                 <div class="default-profile">

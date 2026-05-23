@@ -1,6 +1,6 @@
 <?php
-require('fpdf/fpdf.php');
-include "db_connect.php";
+require('../../libs/fpdf/fpdf.php');
+include "../../includes/db_connect.php";
 
 if (!isset($_GET['order_id'])) {
     die("Invalid request");

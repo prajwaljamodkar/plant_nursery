@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flora Heaven - Login &amp; Register</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2D5F3E",
+              secondary: "#8BAF7C",
+              background: "#F5F0E8",
+              accent: "#8B6F47",
+              gold: "#C8A96E",
+              surface: "#FAFAF7",
+              textPrimary: "#2C2C2C",
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Playfair Display", "serif"],
+              display: ["Playfair Display", "serif"],
+              body: ["Plus Jakarta Sans", "sans-serif"],
+              label: ["Plus Jakarta Sans", "sans-serif"]
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-background text-textPrimary font-body min-h-screen flex items-center justify-center p-4 sm:p-8">
+<!-- Main Container -->
+<main class="w-full max-w-6xl h-auto min-h-[800px] flex flex-col md:flex-row bg-surface rounded-2xl overflow-hidden shadow-2xl relative">
+<!-- Decorative Leaf Element (Absolute) -->
+<div class="absolute top-0 right-0 p-8 pointer-events-none opacity-20">
+<span class="material-symbols-outlined text-[100px] text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<!-- Left Column: Botanical Hero (50%) -->
+<div class="hidden md:block w-1/2 relative">
+<div class="absolute inset-0 bg-black/30 z-10"></div> <!-- Overlay -->
+<img alt="Flora Heaven Botanical Hero" class="absolute inset-0 w-full h-full object-cover z-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkKfQg9qpl97lAy671VSgnKSY2djOQ6_Cg97t1QlxLi0eXBvSV3Bxey6PxjB5JztyJBGV6U5qAqMtrpTKJlrYzUvK-AkxPGITgkqZy62_yxMsYnrvQ3AZQ3aem-MDg1NchVHP4SHJ8tmvode5DqN2zjRiaCBWN1JGJw3CgpABvWVgkaT_mZosKywOxSZO56_PWvrRF4BfYs8cW0sBFVU8LuK8QAhpbJqjjFb0VoViJKhQ1gmI9Av4F5MEKXTtLItxJfHvmlv_AEs0"/>
+<div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center p-12 text-surface">
+<span class="material-symbols-outlined text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">local_florist</span>
+<h1 class="font-headline text-5xl font-bold mb-4 tracking-wide">Flora Heaven</h1>
+<p class="font-body text-xl font-light tracking-wider">Your Journey to Green Living Starts Here</p>
+</div>
+</div>
+<!-- Right Column: Form Area (50%) -->
+<div class="w-full md:w-1/2 flex flex-col p-8 sm:p-12 lg:p-16 bg-background relative z-10">
+<!-- Mobile Header (Hidden on Desktop) -->
+<div class="md:hidden flex items-center justify-center mb-8 text-primary">
+<span class="material-symbols-outlined text-3xl mr-2" style="font-variation-settings: 'FILL' 1;">local_florist</span>
+<span class="font-headline text-2xl font-bold">Flora Heaven</span>
+</div>
+<!-- Tab Navigation -->
+<div class="flex mb-10 border-b border-accent/20 relative">
+<button class="flex-1 pb-4 text-center font-label uppercase tracking-widest text-sm font-bold text-primary transition-colors" id="tab-login" onclick="switchTab('login')">
+                    Login
+                </button>
+<button class="flex-1 pb-4 text-center font-label uppercase tracking-widest text-sm font-semibold text-textPrimary/50 hover:text-primary transition-colors" id="tab-register" onclick="switchTab('register')">
+                    Register
+                </button>
+<!-- Active Indicator -->
+<div class="absolute bottom-0 left-0 w-1/2 h-0.5 bg-primary transition-transform duration-300 ease-in-out" id="tab-indicator"></div>
+</div>
+<!-- Login Form Container -->
+<div class="flex-1 flex flex-col fade-in" id="form-login">
+<h2 class="font-headline text-4xl font-bold text-primary mb-2">Welcome Back</h2>
+<p class="font-body text-textPrimary/70 mb-8">Sign in to continue your plant journey.</p>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="login-email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="login-email" placeholder="hello@floraheaven.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="login-password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">lock</span>
+<input class="w-full pl-12 pr-12 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" type="password"/>
+<button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-primary/60 hover:text-primary" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center space-x-2 cursor-pointer">
+<input class="rounded border-accent/30 text-primary focus:ring-primary h-4 w-4 bg-surface" type="checkbox"/>
+<span class="font-body text-sm text-textPrimary/80">Remember Me</span>
+</label>
+<a class="font-body text-sm text-primary hover:text-secondary transition-colors font-medium" href="#">Forgot Password?</a>
+</div>
+<button class="w-full py-4 bg-primary text-surface rounded-full font-label uppercase tracking-widest text-sm font-bold hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300" type="submit">
+                        Sign In
+                    </button>
+</form>
+<div class="mt-8 flex items-center justify-center space-x-4">
+<div class="h-px bg-accent/20 flex-1"></div>
+<span class="font-body text-xs text-textPrimary/50 uppercase tracking-widest">or continue with</span>
+<div class="h-px bg-accent/20 flex-1"></div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center py-3 bg-surface border border-accent/20 rounded-lg hover:bg-background transition-colors shadow-sm">
+<img alt="Google" class="w-5 h-5 mr-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlNAMX15Kgb7tc4fzIyJeFg-3Tiv1FPKPwAeZgWMHVeKuKlghjVi09IAaHskxui46TudbmY-ftePKm9_YGFmck5bFnit-_0Qnx7hLAOkVp1mvflpSnkRjGhepxI_hL6YiQ5tzmRQ5pexEw85eyVhq39oBysdGUtKVGvDeDFIgVFscllRAZhZHVDZv6kAg06wYJgrxIKSgQat5LcCrxT4HI1ajTXf2XtXUtgsAUqDklrSQk_9vW6hlfV3a5Q8FpWDRJ8ANPUziIly0"/>
+<span class="font-body text-sm font-medium">Google</span>
+</button>
+<button class="flex items-center justify-center py-3 bg-surface border border-accent/20 rounded-lg hover:bg-background transition-colors shadow-sm">
+<img alt="Facebook" class="w-5 h-5 mr-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtGoFuW5r1almj0P93rerKIy1O4ndWP_zmmoEFywioll2p3-g4rl0BNylo-CfJgPeoE9gnciIlkTbFoRLr_m4SREJ6Dddaxfht3c8EBCp_P9mVE7JD9OOO8Uh-353R6rLHUHW0G_jVDbhhU4wFuAF3QyVpf2k_zdBIfjazj64DQsT5gFwKkA-FoRIaylzbAn4FVCtRx-IQVaD3TB9xtePJK8rOfY_2p132mch2m7QbM3JH_FX6vihEX4PcgMeDBnlGhre4dUGovCs"/>
+<span class="font-body text-sm font-medium">Facebook</span>
+</button>
+</div>
+<div class="mt-auto pt-8 text-center">
+<p class="font-body text-sm text-textPrimary/70">
+                        New to Flora Heaven? <button class="text-primary font-semibold hover:text-secondary transition-colors" onclick="switchTab('register')">Create an account</button>
+</p>
+</div>
+</div>
+<!-- Register Form Container (Initially Hidden) -->
+<div class="flex-1 flex flex-col hidden fade-in" id="form-register">
+<h2 class="font-headline text-4xl font-bold text-primary mb-2">Join Flora Heaven</h2>
+<p class="font-body text-textPrimary/70 mb-8">Create an account to discover rare plants.</p>
+<form class="space-y-5">
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="reg-name">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">person</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="reg-name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="reg-email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="reg-email" placeholder="hello@floraheaven.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="reg-phone">Mobile Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">phone_iphone</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="reg-phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="reg-password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">lock</span>
+<input class="w-full pl-12 pr-12 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="reg-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" type="password"/>
+<button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-primary/60 hover:text-primary" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+<div class="flex space-x-1 mt-1">
+<div class="h-1 flex-1 bg-accent/20 rounded-full"></div>
+<div class="h-1 flex-1 bg-accent/20 rounded-full"></div>
+<div class="h-1 flex-1 bg-accent/20 rounded-full"></div>
+<div class="h-1 flex-1 bg-accent/20 rounded-full"></div>
+</div>
+</div>
+<label class="flex items-start space-x-2 cursor-pointer mt-4">
+<input class="mt-1 rounded border-accent/30 text-primary focus:ring-primary h-4 w-4 bg-surface" type="checkbox"/>
+<span class="font-body text-sm text-textPrimary/80 leading-snug">I agree to the <a class="text-primary font-medium hover:underline" href="#">Terms &amp; Conditions</a> and <a class="text-primary font-medium hover:underline" href="#">Privacy Policy</a>.</span>
+</label>
+<button class="w-full py-4 mt-6 bg-primary text-surface rounded-full font-label uppercase tracking-widest text-sm font-bold hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300" type="submit">
+                        Create Account
+                    </button>
+</form>
+<div class="mt-auto pt-8 text-center">
+<p class="font-body text-sm text-textPrimary/70">
+                        Already have an account? <button class="text-primary font-semibold hover:text-secondary transition-colors" onclick="switchTab('login')">Sign In</button>
+</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const loginTab = document.getElementById('tab-login');
+            const registerTab = document.getElementById('tab-register');
+            const indicator = document.getElementById('tab-indicator');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                
+                loginTab.classList.replace('text-textPrimary/50', 'text-primary');
+                loginTab.classList.replace('font-semibold', 'font-bold');
+                
+                registerTab.classList.replace('text-primary', 'text-textPrimary/50');
+                registerTab.classList.replace('font-bold', 'font-semibold');
+                
+                indicator.style.transform = 'translateX(0%)';
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                
+                registerTab.classList.replace('text-textPrimary/50', 'text-primary');
+                registerTab.classList.replace('font-semibold', 'font-bold');
+                
+                loginTab.classList.replace('text-primary', 'text-textPrimary/50');
+                loginTab.classList.replace('font-bold', 'font-semibold');
+                
+                indicator.style.transform = 'translateX(100%)';
+            }
+        }
+    </script>
+</body></html>
+
+

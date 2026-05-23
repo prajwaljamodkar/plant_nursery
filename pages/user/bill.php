@@ -1,9 +1,9 @@
 <?php
 session_start();
-include "db_connect.php";
+include "../../includes/db_connect.php";
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: ../auth/login.php");
     exit();
 }
 
@@ -104,7 +104,7 @@ if (!$order) {
             ?>
         </div>
 
-        <a class="download-btn" href="generate_bill_pdf.php?order_id=<?php echo $order['order_id']; ?>" target="_blank">Download Bill</a>
+        <a class="download-btn" href="../admin/generate_bill_pdf.php?order_id=<?php echo $order['order_id']; ?>" target="_blank">Download Bill</a>
     </div>
 </body>
 </html>
