@@ -1,6 +1,7 @@
 <?php
 session_start();
 include '../../includes/db_connect.php';
+include_once '../../includes/climate_helper.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
@@ -15,13 +16,46 @@ function image_url($path) {
     return '../../' . $path;
 }
 
-// Fetch seasonal plants from DB
-$seasonal_query = "SELECT * FROM products WHERE season = 'summer' LIMIT 4";
-$seasonal_result = mysqli_query($conn, $seasonal_query);
-$seasonal_plants = [];
-if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
-    while ($sp = mysqli_fetch_assoc($seasonal_result)) {
-        $seasonal_plants[] = $sp;
+// 1. Fetch user's state from DB
+$user_id = $_SESSION['user_id'];
+$user_query = mysqli_query($conn, "SELECT state FROM users WHERE id = '$user_id'");
+$user_row = mysqli_fetch_assoc($user_query);
+$default_state = $user_row['state'] ?? 'Maharashtra';
+if (empty($default_state)) {
+    $default_state = 'Maharashtra';
+}
+
+// 2. Read override state if requested by the swapper
+$active_state = $_GET['suggest_state'] ?? $default_state;
+$climate_zone = ClimateHelper::getClimateZone($active_state);
+$climate_meta = ClimateHelper::getClimateMetadata($climate_zone);
+
+// 3. Fetch recommended plants matching the climate zone
+$rec_query = "SELECT * FROM products WHERE climate_zone = '$climate_zone' LIMIT 8";
+$rec_result = mysqli_query($conn, $rec_query);
+$rec_plants = [];
+if ($rec_result && mysqli_num_rows($rec_result) > 0) {
+    while ($rp = mysqli_fetch_assoc($rec_result)) {
+        $rec_plants[] = $rp;
+    }
+}
+
+// 4. Fetch seasonal highlights dynamically based on active tab or calendar month
+$current_month = intval(date('n'));
+$default_season = 'summer';
+if ($current_month >= 7 && $current_month <= 10) {
+    $default_season = 'monsoon';
+} elseif ($current_month >= 11 || $current_month <= 2) {
+    $default_season = 'winter';
+}
+
+$active_season = $_GET['season_view'] ?? $default_season;
+$seasonal_q = "SELECT * FROM products WHERE season = '$active_season' LIMIT 4";
+$seasonal_res = mysqli_query($conn, $seasonal_q);
+$seasonal_highlights = [];
+if ($seasonal_res && mysqli_num_rows($seasonal_res) > 0) {
+    while ($sh = mysqli_fetch_assoc($seasonal_res)) {
+        $seasonal_highlights[] = $sh;
     }
 }
 ?>
@@ -80,7 +114,7 @@ if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
     <div class="hidden md:flex items-center space-x-8">
         <a class="text-primary font-bold border-b-2 border-primary pb-1" href="main.php">Home</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="category.php?category_id=1">Shop</a>
-        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.html">Deals</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.php">Deals</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="about.php">About Us</a>
     </div>
     
@@ -150,36 +184,72 @@ if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
     </div>
 </section>
 
-<!-- ============================== -->
-<!-- Perfect for This Season - NEW  -->
-<!-- ============================== -->
-<?php if (count($seasonal_plants) > 0): ?>
-<section class="py-20 px-6 md:px-12 max-w-screen-2xl mx-auto relative">
-    <div class="text-center mb-14">
+<!-- ============================================== -->
+<!-- Climate-Smart Plant Recommendations - NEW      -->
+<!-- ============================================== -->
+<section class="py-20 px-6 md:px-12 max-w-screen-2xl mx-auto relative bg-surface/30 rounded-3xl my-8 border border-secondary/5">
+    <div class="text-center mb-14 max-w-4xl mx-auto">
         <div class="flex items-center justify-center gap-4 mb-4">
             <div class="h-px bg-secondary/30 w-16"></div>
             <span class="material-symbols-outlined text-secondary">eco</span>
             <div class="h-px bg-secondary/30 w-16"></div>
         </div>
-        <h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-6">Perfect for This Season</h2>
-        <div class="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-sm border border-secondary/20 text-sm font-label text-primary">
-            <span class="material-symbols-outlined text-gold">sunny</span>
-            <span>Based on your location: <strong class="font-semibold">Summer | 34°C</strong> — These plants thrive in hot weather</span>
+        <h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-4">Climate-Smart Recommendations</h2>
+        <p class="text-charcoal/60 text-sm md:text-base max-w-xl mx-auto mb-8">We classify and suggest plants that naturally thrive in your state's unique climate zone for the best gardening success.</p>
+        
+        <!-- Climate and State Details Panel -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-secondary/20 flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center border text-2xl <?php echo $climate_meta['bg_class']; ?> flex-shrink-0">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;"><?php echo $climate_meta['icon']; ?></span>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal/50">Active Region:</span>
+                        <strong class="text-primary text-sm font-bold"><?php echo htmlspecialchars($active_state); ?></strong>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border <?php echo $climate_meta['bg_class']; ?>"><?php echo $climate_meta['name']; ?></span>
+                    </div>
+                    <h3 class="font-headline text-xl font-bold text-primary mt-1"><?php echo $climate_meta['weather']; ?> | <span class="text-gold"><?php echo $climate_meta['temp']; ?></span></h3>
+                    <p class="text-charcoal/60 text-xs mt-1 max-w-xl"><?php echo $climate_meta['desc']; ?></p>
+                </div>
+            </div>
+            
+            <!-- Dynamic State Switcher -->
+            <div class="flex flex-col gap-1 w-full md:w-auto text-left md:text-right border-t md:border-t-0 pt-4 md:pt-0 border-secondary/10 flex-shrink-0">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-charcoal/40">Preview another state:</label>
+                <form method="GET" action="" class="m-0" id="state-switcher-form">
+                    <div class="relative inline-block w-full md:w-56">
+                        <select name="suggest_state" onchange="this.form.submit()" class="w-full bg-neutral/50 border border-secondary/20 rounded-full px-4 py-2 pr-8 text-xs font-semibold text-charcoal/80 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all appearance-none cursor-pointer">
+                            <?php
+                            $states = ClimateHelper::getAllStates();
+                            foreach ($states as $s) {
+                                $selected = (strcasecmp($s, $active_state) === 0) ? 'selected' : '';
+                                echo '<option value="' . htmlspecialchars($s) . '" ' . $selected . '>' . htmlspecialchars($s) . '</option>';
+                            }
+                            ?>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-charcoal/40 text-sm">expand_more</span>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
+    
+    <!-- Plant Grid -->
+    <?php if (count($rec_plants) > 0): ?>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <?php foreach ($seasonal_plants as $sp): 
+        <?php foreach ($rec_plants as $rp): 
             // Determine care badge
             $care = 'Easy Care';
-            if (strpos(strtolower($sp['description']), 'medium care') !== false) $care = 'Medium Care';
-            if (strpos(strtolower($sp['description']), 'more attention') !== false || strpos(strtolower($sp['description']), 'hard') !== false) $care = 'Hard Care';
+            if (strpos(strtolower($rp['description']), 'medium care') !== false) $care = 'Medium Care';
+            if (strpos(strtolower($rp['description']), 'more attention') !== false || strpos(strtolower($rp['description']), 'hard') !== false) $care = 'Hard Care';
             $careColor = $care === 'Easy Care' ? 'bg-secondary/90' : ($care === 'Medium Care' ? 'bg-gold' : 'bg-charcoal/80');
-            $type = strpos(strtolower($sp['description']), 'outdoor') !== false ? 'Outdoor' : 'Indoor';
+            $type = strpos(strtolower($rp['description']), 'outdoor') !== false ? 'Outdoor' : 'Indoor';
             $typeColor = $type === 'Outdoor' ? 'bg-accent' : 'bg-primary/90';
         ?>
         <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-secondary/20 hover:-translate-y-2 flex flex-col relative">
             <div class="absolute top-4 right-4 z-10">
-                <a href="like.php?product_id=<?php echo $sp['id']; ?>" class="bg-white/80 backdrop-blur p-2 rounded-full text-charcoal hover:text-red-400 hover:bg-white transition-colors shadow-sm block">
+                <a href="like.php?product_id=<?php echo $rp['id']; ?>" class="bg-white/80 backdrop-blur p-2 rounded-full text-charcoal hover:text-red-400 hover:bg-white transition-colors shadow-sm block">
                     <span class="material-symbols-outlined text-xl">favorite</span>
                 </a>
             </div>
@@ -187,15 +257,15 @@ if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
                 <span class="<?php echo $careColor; ?> text-white text-xs font-label uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur"><?php echo $care; ?></span>
                 <span class="<?php echo $typeColor; ?> text-white text-xs font-label uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur"><?php echo $type; ?></span>
             </div>
-            <a href="product_details.php?id=<?php echo $sp['id']; ?>" class="block">
+            <a href="product_details.php?id=<?php echo $rp['id']; ?>" class="block">
                 <div class="h-64 overflow-hidden relative bg-background/50">
-                    <img alt="<?php echo htmlspecialchars($sp['name']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo htmlspecialchars(image_url($sp['image'])); ?>"/>
+                    <img alt="<?php echo htmlspecialchars($rp['name']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo htmlspecialchars(image_url($rp['image'])); ?>"/>
                 </div>
             </a>
             <div class="p-6 flex-grow flex flex-col">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <h3 class="font-headline text-xl text-primary font-bold"><?php echo htmlspecialchars($sp['name']); ?></h3>
+                        <h3 class="font-headline text-xl text-primary font-bold"><?php echo htmlspecialchars($rp['name']); ?></h3>
                     </div>
                     <div class="flex text-gold text-sm">
                         <span class="material-symbols-outlined filled-icon text-sm">star</span>
@@ -206,20 +276,20 @@ if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
                     </div>
                 </div>
                 <div class="flex items-center gap-3 mt-3 mb-5">
-                    <span class="font-headline text-xl text-primary font-bold">₹<?php echo number_format($sp['price'], 2); ?></span>
-                    <span class="font-body text-sm text-charcoal/40 line-through">₹<?php echo number_format($sp['price'] * 1.2, 2); ?></span>
+                    <span class="font-headline text-xl text-primary font-bold">₹<?php echo number_format($rp['price'], 2); ?></span>
+                    <span class="font-body text-sm text-charcoal/40 line-through">₹<?php echo number_format($rp['price'] * 1.2, 2); ?></span>
                 </div>
                 <div class="flex items-center gap-4 text-xs text-charcoal/60 mb-5 font-label uppercase">
                     <div class="flex items-center gap-1">
                         <span class="material-symbols-outlined text-blue-400 text-lg">water_drop</span>
-                        <span>1x / Week</span>
+                        <span><?php echo ($climate_zone === 'Arid') ? '1x / 2 Weeks' : '1x / Week'; ?></span>
                     </div>
                     <div class="flex items-center gap-1">
                         <span class="material-symbols-outlined text-yellow-500 text-lg">light_mode</span>
-                        <span>Bright Light</span>
+                        <span><?php echo ($climate_zone === 'Arid') ? 'Full Sun' : 'Bright Light'; ?></span>
                     </div>
                 </div>
-                <button onclick="addToCartAjax(<?php echo $sp['id']; ?>, this)" class="mt-auto w-full border border-primary text-primary hover:bg-primary hover:text-white font-label uppercase tracking-wide text-sm py-3 rounded-full transition-colors flex justify-center items-center gap-2 group-hover:bg-primary group-hover:text-white cursor-pointer">
+                <button onclick="addToCartAjax(<?php echo $rp['id']; ?>, this)" class="mt-auto w-full border border-primary text-primary hover:bg-primary hover:text-white font-label uppercase tracking-wide text-sm py-3 rounded-full transition-colors flex justify-center items-center gap-2 group-hover:bg-primary group-hover:text-white cursor-pointer">
                     <span class="material-symbols-outlined text-sm">shopping_bag</span>
                     Add to Cart
                 </button>
@@ -227,8 +297,118 @@ if ($seasonal_result && mysqli_num_rows($seasonal_result) > 0) {
         </div>
         <?php endforeach; ?>
     </div>
+    <?php else: ?>
+    <div class="text-center py-12 bg-white rounded-2xl border border-secondary/15">
+        <span class="material-symbols-outlined text-6xl text-secondary/30 mb-4 block">eco</span>
+        <h3 class="font-headline text-xl text-charcoal/40">No recommendations found for this climate zone</h3>
+    </div>
+    <?php endif; ?>
 </section>
-<?php endif; ?>
+
+<!-- ============================================== -->
+<!-- Seasonal Highlights Section - NEW              -->
+<!-- ============================================== -->
+<section class="py-20 px-6 md:px-12 max-w-screen-2xl mx-auto relative bg-neutral rounded-3xl my-8">
+    <div class="text-center mb-14 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center gap-4 mb-4">
+            <div class="h-px bg-secondary/30 w-16"></div>
+            <span class="material-symbols-outlined text-secondary">sunny</span>
+            <div class="h-px bg-secondary/30 w-16"></div>
+        </div>
+        <h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-4">Seasonal Highlights</h2>
+        <p class="text-charcoal/60 text-sm md:text-base max-w-xl mx-auto mb-8">Discover beautiful selections curated specifically for the active weather. Switch seasons to see what thrives next!</p>
+        
+        <!-- Premium Season Selector Tab Bar -->
+        <div class="inline-flex bg-white p-1.5 rounded-full shadow-sm border border-secondary/20 justify-center">
+            <?php 
+            $seasons = [
+                'summer' => ['label' => 'Summer Sun', 'icon' => 'sunny', 'color' => 'text-amber-500'],
+                'monsoon' => ['label' => 'Monsoon Rain', 'icon' => 'water_drop', 'color' => 'text-blue-500'],
+                'winter' => ['label' => 'Winter Cool', 'icon' => 'ac_unit', 'color' => 'text-sky-500']
+            ];
+            foreach ($seasons as $sKey => $sVal):
+                $isActive = (strcasecmp($sKey, $active_season) === 0);
+                $activeTabClass = $isActive ? 'bg-primary text-white font-bold shadow-sm' : 'text-charcoal/60 hover:text-primary hover:bg-primary/5';
+            ?>
+            <a href="?season_view=<?php echo $sKey; ?>#seasonal-section" class="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 no-underline <?php echo $activeTabClass; ?>">
+                <span class="material-symbols-outlined text-base <?php echo $isActive ? 'text-white' : $sVal['color']; ?>" style="font-variation-settings: 'FILL' 1;"><?php echo $sVal['icon']; ?></span>
+                <span><?php echo $sVal['label']; ?></span>
+            </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    
+    <div id="seasonal-section" class="scroll-mt-24">
+        <!-- Plant Grid for Seasonal Highlights -->
+        <?php if (count($seasonal_highlights) > 0): ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <?php foreach ($seasonal_highlights as $sh): 
+                // Determine care badge
+                $care = 'Easy Care';
+                if (strpos(strtolower($sh['description']), 'medium care') !== false) $care = 'Medium Care';
+                if (strpos(strtolower($sh['description']), 'more attention') !== false || strpos(strtolower($sh['description']), 'hard') !== false) $care = 'Hard Care';
+                $careColor = $care === 'Easy Care' ? 'bg-secondary/90' : ($care === 'Medium Care' ? 'bg-gold' : 'bg-charcoal/80');
+                $type = strpos(strtolower($sh['description']), 'outdoor') !== false ? 'Outdoor' : 'Indoor';
+                $typeColor = $type === 'Outdoor' ? 'bg-accent' : 'bg-primary/90';
+            ?>
+            <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-secondary/20 hover:-translate-y-2 flex flex-col relative">
+                <div class="absolute top-4 right-4 z-10">
+                    <a href="like.php?product_id=<?php echo $sh['id']; ?>" class="bg-white/80 backdrop-blur p-2 rounded-full text-charcoal hover:text-red-400 hover:bg-white transition-colors shadow-sm block">
+                        <span class="material-symbols-outlined text-xl">favorite</span>
+                    </a>
+                </div>
+                <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+                    <span class="<?php echo $careColor; ?> text-white text-xs font-label uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur"><?php echo $care; ?></span>
+                    <span class="<?php echo $typeColor; ?> text-white text-xs font-label uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur"><?php echo $type; ?></span>
+                </div>
+                <a href="product_details.php?id=<?php echo $sh['id']; ?>" class="block">
+                    <div class="h-64 overflow-hidden relative bg-background/50">
+                        <img alt="<?php echo htmlspecialchars($sh['name']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo htmlspecialchars(image_url($sh['image'])); ?>"/>
+                    </div>
+                </a>
+                <div class="p-6 flex-grow flex flex-col">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-headline text-xl text-primary font-bold"><?php echo htmlspecialchars($sh['name']); ?></h3>
+                        </div>
+                        <div class="flex text-gold text-sm">
+                            <span class="material-symbols-outlined filled-icon text-sm">star</span>
+                            <span class="material-symbols-outlined filled-icon text-sm">star</span>
+                            <span class="material-symbols-outlined filled-icon text-sm">star</span>
+                            <span class="material-symbols-outlined filled-icon text-sm">star</span>
+                            <span class="material-symbols-outlined text-sm">star_half</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-3 mb-5">
+                        <span class="font-headline text-xl text-primary font-bold">₹<?php echo number_format($sh['price'], 2); ?></span>
+                        <span class="font-body text-sm text-charcoal/40 line-through">₹<?php echo number_format($sh['price'] * 1.2, 2); ?></span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-charcoal/60 mb-5 font-label uppercase">
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-blue-400 text-lg">water_drop</span>
+                            <span><?php echo (strcasecmp($active_season, 'summer') === 0) ? '2x / Week' : ((strcasecmp($active_season, 'winter') === 0) ? '1x / 2 Weeks' : '1x / Week'); ?></span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-yellow-500 text-lg">light_mode</span>
+                            <span><?php echo (strcasecmp($active_season, 'summer') === 0) ? 'Full Sun' : 'Bright Light'; ?></span>
+                        </div>
+                    </div>
+                    <button onclick="addToCartAjax(<?php echo $sh['id']; ?>, this)" class="mt-auto w-full border border-primary text-primary hover:bg-primary hover:text-white font-label uppercase tracking-wide text-sm py-3 rounded-full transition-colors flex justify-center items-center gap-2 group-hover:bg-primary group-hover:text-white cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">shopping_bag</span>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php else: ?>
+        <div class="text-center py-12 bg-white rounded-2xl border border-secondary/15">
+            <span class="material-symbols-outlined text-6xl text-secondary/30 mb-4 block">eco</span>
+            <h3 class="font-headline text-xl text-charcoal/40">No seasonal plants found for this category</h3>
+        </div>
+        <?php endif; ?>
+    </div>
+</section>
 
 <!-- Trending Products -->
 <section class="max-w-7xl mx-auto px-8 py-16">

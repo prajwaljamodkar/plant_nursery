@@ -1,5 +1,6 @@
 <?php
 include '../../includes/db_connect.php';
+include_once '../../includes/climate_helper.php';
 session_start();
 
 $reg_error = '';
@@ -9,7 +10,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register_submit'])) {
     $name = $_POST['name'];
     $email = $_POST['email'];
     $mobile = $_POST['Mobile'];
-    $age = $_POST['Age'];
+    $age = intval($_POST['Age']);
+    $state = $_POST['state'] ?? '';
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
     // Check if email already exists
@@ -22,9 +24,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register_submit'])) {
     if ($check_stmt->num_rows > 0) {
         $reg_error = 'Email already registered! Try logging in.';
     } else {
-        $sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
+        $sql = "INSERT INTO users (name, email, password, mobile, age, state) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("sss", $name, $email, $password);
+        $stmt->bind_param("ssssis", $name, $email, $password, $mobile, $age, $state);
         
         if ($stmt->execute()) {
             $reg_success = 'Registration Successful! Redirecting to Login...';
@@ -149,6 +151,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register_submit'])) {
                         <span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">calendar_today</span>
                         <input class="w-full pl-12 pr-4 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body" id="reg-age" name="Age" placeholder="25" type="number" required/>
                     </div>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <label class="font-label text-sm uppercase tracking-wide text-textPrimary/80" for="reg-state">State / UT (for Climate Suggestions)</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60">map</span>
+                    <select class="w-full pl-12 pr-10 py-3 bg-surface border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none font-body appearance-none cursor-pointer" id="reg-state" name="state" required>
+                        <option value="" disabled selected>Select your state / region</option>
+                        <?php
+                        $states = ClimateHelper::getAllStates();
+                        foreach ($states as $s) {
+                            echo '<option value="' . htmlspecialchars($s) . '">' . htmlspecialchars($s) . '</option>';
+                        }
+                        ?>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none text-primary/60">expand_more</span>
                 </div>
             </div>
             <div class="space-y-2">

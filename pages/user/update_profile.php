@@ -1,6 +1,7 @@
 <?php
 session_start();
 include "../../includes/db_connect.php";
+include_once "../../includes/climate_helper.php";
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
@@ -12,7 +13,7 @@ $error = '';
 $success = '';
 
 // Fetch current user details
-$query = mysqli_query($conn, "SELECT name, email, mobile, profile_image FROM users WHERE id='$user_id'");
+$query = mysqli_query($conn, "SELECT name, email, mobile, state, profile_image FROM users WHERE id='$user_id'");
 $user = mysqli_fetch_assoc($query);
 
 // Handle form submission
@@ -20,9 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = mysqli_real_escape_string($conn, $_POST['name']);
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $mobile = mysqli_real_escape_string($conn, $_POST['mobile']);
+    $state = mysqli_real_escape_string($conn, $_POST['state'] ?? '');
     
     // Validate inputs
-    if (empty($name) || empty($email) || empty($mobile)) {
+    if (empty($name) || empty($email) || empty($mobile) || empty($state)) {
         $error = "Please fill in all required fields.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Please enter a valid email address.";
@@ -65,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         // Update user data in database if no errors
         if (empty($error)) {
-            $update_query = "UPDATE users SET name='$name', email='$email', mobile='$mobile'";
+            $update_query = "UPDATE users SET name='$name', email='$email', mobile='$mobile', state='$state'";
             
             // Only update profile_image if a new one was uploaded
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] == UPLOAD_ERR_OK && !empty($profile_image)) {
@@ -77,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (mysqli_query($conn, $update_query)) {
                 $success = "Profile updated successfully!";
                 // Refresh user data
-                $query = mysqli_query($conn, "SELECT name, email, mobile, profile_image FROM users WHERE id='$user_id'");
+                $query = mysqli_query($conn, "SELECT name, email, mobile, state, profile_image FROM users WHERE id='$user_id'");
                 $user = mysqli_fetch_assoc($query);
             } else {
                 $error = "Error updating profile: " . mysqli_error($conn);
@@ -152,6 +154,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input type="tel" id="mobile" name="mobile" 
                        value="<?php echo htmlspecialchars($user['mobile']); ?>" 
                        required placeholder="Enter your mobile number">
+            </div>
+            
+            <div class="form-group">
+                <label for="state">State / UT (for Climate Suggestions)</label>
+                <select id="state" name="state" required>
+                    <option value="" disabled>Select your state / region</option>
+                    <?php
+                    $states = ClimateHelper::getAllStates();
+                    $currentState = $user['state'] ?? '';
+                    foreach ($states as $s) {
+                        $selected = (strcasecmp($s, $currentState) === 0) ? 'selected' : '';
+                        echo '<option value="' . htmlspecialchars($s) . '" ' . $selected . '>' . htmlspecialchars($s) . '</option>';
+                    }
+                    ?>
+                </select>
             </div>
             
             <div class="form-group">

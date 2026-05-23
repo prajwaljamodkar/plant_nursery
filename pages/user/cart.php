@@ -94,7 +94,7 @@ $cart_count = count($cart_items);
     <div class="hidden md:flex items-center space-x-8">
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="main.php">Home</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="category.php?category_id=1">Shop</a>
-        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.html">Deals</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.php">Deals</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="about.php">About Us</a>
     </div>
     <div class="flex items-center space-x-4">

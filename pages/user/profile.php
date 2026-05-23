@@ -1,13 +1,19 @@
 <?php
 session_start();
 include "../../includes/db_connect.php";
+include_once "../../includes/climate_helper.php";
 
 if (!isset($_SESSION['user_id'])) { header("Location: ../auth/login.php"); exit(); }
 
 $user_id = $_SESSION['user_id'];
-$query = mysqli_query($conn, "SELECT name, mobile, profile_image FROM users WHERE id='$user_id'");
+$query = mysqli_query($conn, "SELECT name, mobile, state, profile_image FROM users WHERE id='$user_id'");
 $user = mysqli_fetch_assoc($query);
 $orders_query = mysqli_query($conn, "SELECT order_id, order_status, order_date FROM orders WHERE user_id='$user_id' ORDER BY order_date DESC");
+
+// Fetch climate info
+$user_state = $user['state'] ?? 'Maharashtra';
+$climate_zone = ClimateHelper::getClimateZone($user_state);
+$climate_meta = ClimateHelper::getClimateMetadata($climate_zone);
 
 // Count stats
 $total_orders = mysqli_num_rows($orders_query);
@@ -50,7 +56,7 @@ $likes_count = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM likes WHERE us
     <div class="hidden md:flex items-center space-x-8">
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="main.php">Home</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="category.php?category_id=1">Shop</a>
-        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.html">Deals</a>
+        <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="deal.php">Deals</a>
         <a class="text-charcoal font-medium hover:text-secondary transition-colors" href="about.php">About Us</a>
     </div>
     <div class="flex items-center space-x-4">
@@ -79,12 +85,23 @@ $likes_count = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM likes WHERE us
                 </div>
             </div>
             <!-- User Info -->
-            <div class="flex-1 text-center sm:text-left">
+            <div class="flex-1 text-center sm:text-left space-y-2">
                 <h1 class="font-headline text-3xl font-bold text-primary"><?php echo htmlspecialchars($user['name']); ?></h1>
-                <p class="text-charcoal/50 mt-1 flex items-center gap-1 justify-center sm:justify-start">
-                    <span class="material-symbols-outlined text-sm">phone</span>
-                    <?php echo htmlspecialchars($user['mobile'] ?? 'Not provided'); ?>
-                </p>
+                <div class="flex flex-wrap gap-x-4 gap-y-2 justify-center sm:justify-start text-sm text-charcoal/60">
+                    <p class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-base text-secondary">phone</span>
+                        <?php echo htmlspecialchars($user['mobile'] ?? 'Not provided'); ?>
+                    </p>
+                    <p class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-base text-secondary">location_on</span>
+                        <?php echo htmlspecialchars($user['state'] ?? 'Not selected'); ?>
+                    </p>
+                </div>
+                <!-- Climate Zone Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border <?php echo $climate_meta['bg_class']; ?> mt-2">
+                    <span class="material-symbols-outlined text-sm leading-none" style="font-variation-settings: 'FILL' 1;"><?php echo $climate_meta['icon']; ?></span>
+                    <span>Climate: <strong><?php echo $climate_meta['name']; ?></strong></span>
+                </div>
             </div>
             <!-- Actions -->
             <div class="flex gap-3">
