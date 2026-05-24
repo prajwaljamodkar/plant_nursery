@@ -325,7 +325,7 @@ The application uses **7 core tables** in the `nursery_db` database:
 | Field | Value |
 |---|---|
 | **URL** | `http://localhost/plant_nursery/pages/auth/admin_login.php` |
-| **Email** | `khushi@gmail.com` |
+| **Email** | `admin@gmail.com` |
 | **Password** | *(set during registration — use admin_register.php to create a new admin)* |
 
 ### User Login
