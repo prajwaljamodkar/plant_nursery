@@ -58,13 +58,13 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `name`, `image`) VALUES
-(1, 'Indoor', 'Indoor.jpg'),
-(2, 'Medicinal', 'Medicinal.jpg'),
-(3, 'Fruits', 'fruits.jpg'),
-(4, 'Flowers', 'flowers.jpg'),
-(5, 'Bonsai', 'bonsai.jpg'),
-(6, 'Cactus', 'cactus.jpg'),
-(7, 'Religious', 'Religious.jfif'),
+(1, 'Indoor', 'assets/images/categories/indoor.jpg'),
+(2, 'Medicinal', 'assets/images/categories/medicinal.jpg'),
+(3, 'Fruits', 'assets/images/categories/fruits.jpg'),
+(4, 'Flowers', 'assets/images/categories/flowers.jpg'),
+(5, 'Bonsai', 'assets/images/categories/bonsai.jpg'),
+(6, 'Cactus', 'assets/images/categories/cactus.jpg'),
+(7, 'Religious', 'assets/images/categories/religious.jfif'),
 (9, 'Trending Products', 'Images/Beautiful Indoor Plants.jpeg');
 
 -- --------------------------------------------------------

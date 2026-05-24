@@ -70,7 +70,7 @@ $seasonal_plants = [
         'name' => 'Monsoon Peace Lily',
         'price' => 299.00,
         'description' => 'Spathiphyllum, the Peace Lily, features dark green glossy leaves and elegant hooded white blooms. Loves the heavy warm humidity and damp air of the monsoon rains. Perfect for Tropical Wet environments.',
-        'image' => 'Images/Seasonal/peace_lily.png',
+        'image' => 'Images/Seasonal/peace_lily1.png',
         'stock' => 18,
         'climate_zone' => 'Tropical-Wet',
         'season' => 'monsoon'
@@ -106,16 +106,18 @@ foreach ($seasonal_plants as $plant) {
     mysqli_stmt_bind_param($stmt, "s", $plant['name']);
     mysqli_stmt_execute($stmt);
     $res = mysqli_stmt_get_result($stmt);
-    
+
     if (mysqli_num_rows($res) == 0) {
         $insert = mysqli_prepare($conn, "INSERT INTO products (category_id, name, price, description, image, stock, climate_zone, season) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-        mysqli_stmt_bind_param($insert, "isdssiss", 
-            $plant['category_id'], 
-            $plant['name'], 
-            $plant['price'], 
-            $plant['description'], 
-            $plant['image'], 
-            $plant['stock'], 
+        mysqli_stmt_bind_param(
+            $insert,
+            "isdssiss",
+            $plant['category_id'],
+            $plant['name'],
+            $plant['price'],
+            $plant['description'],
+            $plant['image'],
+            $plant['stock'],
             $plant['climate_zone'],
             $plant['season']
         );
@@ -145,7 +147,9 @@ $counts = mysqli_query($conn, "SELECT season, COUNT(*) as qty FROM products GROU
 echo "\nUpdated Seasonal Distribution:\n";
 while ($row = mysqli_fetch_assoc($counts)) {
     $season = $row['season'] ?? 'GENERAL';
-    if (empty($season)) { $season = 'GENERAL'; }
+    if (empty($season)) {
+        $season = 'GENERAL';
+    }
     echo "  - " . str_pad($season, 20) . ": " . $row['qty'] . " plants\n";
 }
 

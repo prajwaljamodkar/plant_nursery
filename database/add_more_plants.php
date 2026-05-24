@@ -73,15 +73,6 @@ $new_plants = [
     // 3. Fruits (Category 3)
     [
         'category_id' => 3,
-        'name' => 'Safeda Guava Plant',
-        'price' => 179.00,
-        'description' => 'Psidium guajava (Allahabad Safeda) produces abundant white-fleshed guavas rich in Vitamin C. Highly adaptable tree that flourishes in the central plains. Prefers warm climates and moderate water.',
-        'image' => 'https://images.unsplash.com/photo-1534432586043-ead5b99229fb?q=80&w=600&auto=format&fit=crop',
-        'stock' => 18,
-        'climate_zone' => 'Subtropical-Plains'
-    ],
-    [
-        'category_id' => 3,
         'name' => 'Anar Pomegranate Plant',
         'price' => 199.00,
         'description' => 'Punica granatum produces juicy, antioxidant-packed ruby pomegranate fruits. Highly resilient and drought-tolerant, this shrub flourishes in dry heat and sandy loams. Ideal for Arid climates.',
